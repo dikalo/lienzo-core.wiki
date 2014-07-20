@@ -17,7 +17,6 @@ including smart phones and tablets.
 * [[Image Filter]]s.
 * [[Serialization]] of node structures into JSON (and back from JSON into node structures).
 * Support for complex [[Transform|transformations]] of node structures.
-* Support for [[Web Fonts]] in [[Shape#Text|Text]] nodes.
 * Support for Mobile and Web Events.
 
 = Next Steps =
@@ -39,14 +38,16 @@ Lienzo has been built as a core package and a foundation library to power the ne
 
 Likely future features and functionality for the toolkit will revolve around the areas of:
 
+* Advanced shape editing features.
+* Multi-Viewport views of the same node tree.
+* Advanced image filtering.
 * Advanced animation.
 * Physics Engine.
 * Collision Detection algorithms.
-* Support for XML Serialization.
 * SVG To Lienzo conversion.
 
 But all of those are merely a handful of the many different areas of interest and the direction this amazingly innovative toolkit will likely take.
 
-Stay tuned and make sure you follow us on Twitter [https://twitter.com/emitromtweets @emitromtweets] to get the latest announcements as they take place.  You may also want to stop by the [https://plus.google.com/communities/111441257302891144143 Emitrom Google+ Community].
+You may also want to stop by the [https://plus.google.com/u/0/communities/106380618381566688303 Ahome Google+ Community].
 
 You are guaranteed to be blown away by some of the future enhancements and functionality provided by the framework.
