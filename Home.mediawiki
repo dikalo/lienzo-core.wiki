@@ -10,7 +10,7 @@ Work in progress. We are still fixing some links since the wiki was migrated!
 ** [[Installation]]
 ** [[Hello World]] application
 ** Java API Documentation [http://docs.emitrom.com/javadoc/lienzo/latest/index.html (1.1)]
-** [https://plus.google.com/communities/111441257302891144143 Emitrom Google+ Community] (discussions, forums)
+** [https://plus.google.com/u/0/communities/106380618381566688303 Ahome Google+ Community] (discussions, forums)
 * [[Basic Node Structure]]
 ** [[Node#LienzoPanel|LienzoPanel]] (1.0)
 ** [[Node#Scene|Scene]] (1.0)
