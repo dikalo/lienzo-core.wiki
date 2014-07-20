@@ -9,8 +9,6 @@ This assumes you have installed the [https://developers.google.com/eclipse/ Goog
 * Package: my.lienzo.hello.world
 * Generate Sample Code: yes
 
-[[images/new-gwt-project.png|none|frame|New GWT Project]]
-
 2. Add this to Lienzo_hello_world.gwt.xml
 ```xml
   <inherits name='com.ait.lienzo.Lienzo' />
@@ -64,6 +62,4 @@ public class Lienzo_hello_world implements EntryPoint
     }
 }
 ```
-5. Start the application and go to its URL in a browser.  You should see the following:
-
-[[images/lienzo-hello-world.png|left|frame|Hello World]]
+5. Start the application and go to its URL in a browser.
