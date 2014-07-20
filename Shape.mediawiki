@@ -101,9 +101,6 @@ Rectangle can have rounded corners by specifying a <code>cornerRadius</code>.
 
 Line is a (single) straight line segment between two points. See also [[#PolyLine|PolyLine]].
 
-To create a dashed Line, use one of the [[Node Attributes#dashArray|setDashArray]] methods. 
-See [[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
-
 {| class="wikitable"
 ! Attributes !! Description
 |-
@@ -210,6 +207,46 @@ Slices are defined similar to Arcs, but they are partially filled. Great for mak
 [[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Slice.html Slice Javadoc]
 
+== Bow ==
+
+Bows are defined by an inner radius, outer radius, a start angle, an end angle and a drawing direction (either clockwise or counterclockwise). The center of the bow is initially at (0,0). The angles are specified in radians. 
+
+[[images/Arc.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| innerRadius || Inner radius of the Bows arc
+|-
+| outerRadius || Outer radius of the Bows arc
+|-
+| startAngle || Start angle of the Bows arc
+|-
+| endAngle || End angle of the Bows arc
+|-
+| counterClockwise || Whether the Bows arc is drawn clockwise (false) or counter clockwise (true)
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic  Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Arc.html Arc Javadoc]
+
+== Ring ==
+
+Rings are defined by an inner radius and outer radius. The center of the Ring is initially at (0,0).
+
+[[images/Arc.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| innerRadius || Inner radius of the Ring
+|-
+| outerRadius || Outer radius of the Ring
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic  Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Arc.html Arc Javadoc]
+
 == Ellipse ==
 
 An Ellipse is defined by a width and a height. The center is initially at (0,0).
@@ -230,9 +267,6 @@ An Ellipse is defined by a width and a height. The center is initially at (0,0).
 == PolyLine ==
 
 A PolyLine is a continuous line composed of one or more straight line segments.
-
-To create a dashed PolyLine, use one of the setDashArray() methods. 
-See [[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
 
 {| class="wikitable"
 ! Attributes !! Description
@@ -300,6 +334,25 @@ A BezierCurve is a cubic Bézier curve defined by two anchor points (or end poin
 [[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/BezierCurve.html BezierCurve Javadoc]
 
+== Spline ==
+
+A Spline is a Cubic Hermite spline defined by three or more points. This implementation is a [http://en.wikipedia.org/wiki/Cubic_Hermite_spline| Catmull-rom spline]
+
+[[images/BezierCurve.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || points on spline
+|-
+| curveFactor || defines how curvy the spline is as it joins segments
+|-
+| angleFactor || defines the join angle acuity as it joins segments
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/BezierCurve.html BezierCurve Javadoc]
+
 == RegularPolygon ==
 
 A RegularPolygon is defined by a radius and the number of sides. The center is initially at (0,0).
@@ -322,8 +375,6 @@ The [[Node Attributes#lineJoin|lineJoin]] attribute defines how the connections 
 == Star ==
 
 A Star is defined by an inner radius, an outer radius and the number of points. The center is initially at (0,0).
-
-The [[Node Attributes#lineJoin|lineJoin]] attribute defines how the connections of the line segments will be drawn. 
 
 [[images/Star_Radii.png]]
 
