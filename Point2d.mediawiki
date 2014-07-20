@@ -1,0 +1,44 @@
+[[images/Vector.png|right]]
+
+Point2D represents a 2-D point with (x,y) coordinates. 
+It can also be used to represent a 2-D [http://en.wikipedia.org/wiki/Euclidean_vector vector] from (0,0) to (x,y).
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/Point2D.html Point2D Javadoc]
+
+== Vector Math ==
+
+The Point2D class provides several methods related to linear algebra, e.g.:
+
+{| class="wikitable"
+! Method !! Meaning
+|-
+| plus || A + B
+|-
+| minus || A - B
+|-
+| times || f * A<br>scalar times vector, i.e. (f * x, f * y)
+|-
+| div || A / f<br>vector divided by scalar, i.e. (x/f, y/f)
+|-
+| getLength || <nowiki>|A|</nowiki><br>i.e. sqrt(x*x + y*y)
+|-
+| getAngle || angle between the positive X-axis and this vector
+|-
+| unit || &Acirc;<br>a.k.a. normalized version of A<br>same direction as A with length 1
+|-
+| rotate(alpha) || rotates the vector <code>alpha</code> radians counter clockwise 
+|-
+| perpendicular || A' &perp; A<br>returns vector A' perpendicular to A<br>(basically rotates A by 90 degrees counter clockwise)
+|}
+None of the above methods modify the Point2D object that the method is invoked on.
+
+To modify a Point2D object in place (''in situ'') use one of these methods: <code>plusInSitu, minusInSitu, timesInSitu, divInSitu, unitInSitu, rotateInSitu</code>.
+
+[[images/hand-point.png]] See also [[Transform]]
+
+== Point2DArray ==
+
+Point2DArray represents an array of Point2D objects.
+It's a thin wrapper around a Javascript array.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/Point2DArray.html Point2DArray Javadoc]

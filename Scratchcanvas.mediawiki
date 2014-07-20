@@ -1,0 +1,6 @@
+The ScratchCanvas class can be used to snapshot a canvas and translate it to a portable format. It provides two utility methods to ease in the process of converting an existing canvas into a base64 string.
+
+* toDataURL() - Will use a PNG format as the default.
+* toDataURL(Sring mimeType) - Allows you to specify a valid mime type.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/util/ScratchCanvas.html ScratchCanvas Javadoc]

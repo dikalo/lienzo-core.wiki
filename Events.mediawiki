@@ -1,0 +1,37 @@
+= Node events =
+
+Lienzo [[Node]]s support event handling for Mouse Events, Touch Events and Drag Events (both with the mouse and touch interfaces.)
+
+Each event has a corresponding Event Handler and a Node method to register the Event Handler:
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/event/package-summary.html Event Package Javadoc]
+
+{| class="wikitable"
+! Node Events !! Node Event Handlers !! Event related methods<br>in the [[Node]] class
+|-
+| [[images/Event_Hierarchy.png|Node Event Hierarchy]]
+| [[images/Node_EventHandlers.png|Node Event Handlers]]
+| [[images/Node_Event_Related_Methods.png|Event related methods in the Node class]]
+|}
+
+TODO Add here a note describing when we finish the functionality how to detect if we used LEFT, RIGHT or CENTER Click Button.
+
+== Drag related events ==
+
+Only [[Node#IPrimitive|IPrimitive]] nodes (i.e. [[Node#Group|Groups]] and [[Shape]]s) can be dragged. 
+
+[[images/hand-point.png]] See [[Dragging]] for more information
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:mouse_event Mouse Event demo]
+
+= Viewport events =
+
+== Viewport Transform Changed events ==
+
+To listen for changes in the [[Shape Transformations#Viewport Transform|Viewport Transform]] attribute, create a
+[[Mediators#ViewportTransformChangedHandler|ViewportTransformChangedHandler]] and add it with <code>Viewport.addViewportTransformChangedHandler()</code>.
+
+[[images/hand-point.png]] See [[Mediators#ViewportTransformChangedHandler|ViewportTransformChangedHandler]].
+
+== Resize events ==
+
+TODO link to resize event page

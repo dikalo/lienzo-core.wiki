@@ -1,0 +1,201 @@
+Animating an [[Node#IPrimitive|IPrimitive]] (i.e. [[Shape]] or [[Node#Group|Group]]) is easy. We currently support three types of animations:
+* [[#Tweening Animation|Tweening Animation]] - useful for animating the change of one or more property values
+* [[#Timed Animation|Timed Animation]] - animation that runs for a certain duration
+* [[#Indefinite Animation|Indefinite Animation]] - animation that runs forever (until you cancel it)
+
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:animation_frame Animation Frame demo]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:tweener Tweener demo]
+[[images/hand-point.png]]  [[Transform#3 Point Transform|3 Point Transform]]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:transform_3_points Transform 3 points demo]
+
+= Tweening Animation =
+
+A tweening animation modifies the value of one or more [[Node Attributes]] gradually over a specified duration (in milliseconds.)
+
+In this example, the Circle is moved from location (100,100) to location (200,200) and its scale is changed from 1 to 2.
+The animation takes 5 seconds to complete.
+
+```java
+AnimationProperties props = new AnimationProperties();
+props.push(Properties.X(200));
+props.push(Properties.Y(200));
+props.push(Properties.SCALE(2));
+
+Circle c = new Circle(30);
+c.setX(100).setY(100).setFillColor(ColorName.GREEN);
+IAnimationHandle handle = c.animate(AnimationTweener.LINEAR, props, 5000); 
+```
+
+== AnimationProperties ==
+
+AnimationProperties specifies which [[Node Attributes]] are modified and what their ultimate values are at the end of the animation.
+
+'''''Note that if the node has a [[Transform]] attribute defined, you can't animate the following attributes: rotation, shear, scale and offset!'''''
+
+This is because the [[Transform]] overrides those attributes. 
+See [[Shape Transformations]] for a detailed explanation.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationProperties.html AnimationProperties Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationProperty.Properties.html Properties Javadoc]
+
+== AnimationTweener ==
+
+The AnimationTweener defines ''how'' the attributes change over time. 
+
+E.g. <code>AnimationTweener.LINEAR</code> applies a linear change from the original value to the resulting value. E.g. if the initial value is 100 and the target value is 200, the intermediate value would be <code>100 + p * (200 - 100)</code>, where p is a value that grows from 0 to 1 over the duration of the animation.
+
+The AnimationTweener class provides several predefined tweeners, but you can customize them with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.TweenerBuilder.html TweenerBuilder].
+Or you can create you own [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.html AnimationTweener] from scratch.
+
+{| class="wikitable"
+! Tweener !! Description
+|-
+| LINEAR || Linear progression
+|-
+| EASE_IN || This animation starts slowly and speeds up as it nears the end.<br>This predefined tweener sets <code>strength</code> to 2. To create a tweener with a different strength use [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.TweenerBuilder.html#makeEASE_IN(int) TweenerBuilder.makeEASE_IN(int)]
+|-
+| EASE_OUT || This animation starts fast and slows down near the end.<br>This predefined tweener sets <code>strength</code> to 2. To create a tweener with a different strength use [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.TweenerBuilder.html#makeEASE_OUT(int) TweenerBuilder.makeEASE_OUT(int)]
+|-
+| EASE_IN_OUT || This animation starts slow, moves fast in the middle and slows down near the end.
+|-
+| ELASTIC || This animation speeds up right away and shoots past its target, after which it bounces back and forth a few times, kind of like a rubberband...<br>This predefined tweener sets the number of <code>passes</code> to 3. To create a tweener with a different number of passes use [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.TweenerBuilder.html#makeELASTIC(int) TweenerBuilder.makeELASTIC(int)]
+|}
+
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:tweener Tweener demo]
+[[images/hand-point.png]]  [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.html AnimationTweener Javadoc]
+[[images/hand-point.png]]  [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationTweener.TweenerBuilder.html TweenerBuilder Javadoc]
+
+== IAnimationHandle ==
+
+The animation handle can be used to terminate an animation via the <code>cancel</code> method.
+It provides additional methods to indicate it is running (<code>isRunning</code> method) and to start the animation (<code>run</code> method.) Note that the <code>animate</code> methods of [[Shape]]s and [[Node#Group|Group]] automatically call <code>run</code> for you.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/IAnimationHandle.html IAnimationHandle Javadoc]
+
+= Timed Animation =
+
+A timed animation is an animation that runs for a specific duration (in milliseconds.)
+The IAnimateCallback is invoked when the animation starts and ends, and once for every animation frame in between.
+
+== IAnimateCallback ==
+
+IAnimateCallback has several methods that are invoked by the [[#AnimationManager|AnimationManager]] during the lifetime of an animation: 
+
+{| class="wikitable"
+! Method !! Description
+|-
+| onStart || invoked when the animation starts
+|-
+| onFrame || invoked once for every frame
+|-
+| onDone || invoked when the animation ends
+|}
+
+Lienzo provides a defaults implementation of IAnimationCallback with methods that don't do anything, 
+called [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationCallback.html AnimationCallback Javadoc], 
+so you only have to implement the methods that you actually use.
+
+Each callback method take several parameters
+{| class="wikitable"
+! Method !! Description
+|-
+| [[Node#IPrimivite|IPrimitive]] || [[Shape]] or [[Node#Group|Group]] node that is being animated
+|-
+| IAnimationHandle || See [[Animation#IAnimationHandle|IAnimationHandle]]
+|-
+| duration || Amount of time that has passed since the start of the animation (in milliseconds)
+|-
+| perc || Relative amount of time that has passed, i.e. 0 at the start and 1 at the end of the animation (similar to a percentage.)<br>For indefinite animations, this value is always 0.
+|}
+
+Here's an example. it does the same thing as the example above that uses an AnimationTweener:
+```java
+final Circle c = new Circle(30);
+c.setX(100).setY(100).setFillColor(ColorName.GREEN);
+
+IAnimationCallback callback = new IAnimationCallback() {
+  public void onStart(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  {
+    c.setFillColor(ColorName.RED); // the Circle will be red during the animation
+  }
+            
+  public void onFrame(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  {
+    c.setX(100 + percent * 100); // animate circle from (100,100)
+    c.setY(100 + percent * 100); //   to (200,200)
+  }
+            
+  public void onDone(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  { 
+    c.setFillColor(ColorName.BLUE); // make the Circle blue when it's done
+  }
+};
+IAnimationHandle handle = c.animate(callback, 5000);
+```
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/IAnimationCallback.html IAnimationCallback Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationCallback.html AnimationCallback Javadoc]
+
+= Indefinite Animation =
+
+An indefinite animation is similar to a [[Animation#Timed Animation|Timed Animation]] except that it will run forever, until the <code>cancel</code> method of the [[Animation#IAnimationCallback|IAnimationCallback]] is called.
+
+This example does the same thing as the two examples above:
+```java
+final Circle c = new Circle(30);
+c.setX(100).setY(100).setFillColor(ColorName.GREEN);
+
+IAnimationCallback callback = new IAnimationCallback() {
+  public void onStart(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  {
+    c.setFillColor(ColorName.RED); // the Circle will be red during the animation
+  }
+            
+  public void onFrame(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  {
+    if (duration >= 5000)
+    {
+        handle.cancel();
+        return;
+    }
+
+    double percent = duration / 5000.0;
+    c.setX(100 + percent * 100); // animate circle from (100,100)
+    c.setY(100 + percent * 100); //   to (200,200)
+  }
+            
+  public void onDone(IPrimitive<?> prim, IAnimationHandle handle, long duration, double percent)
+  {
+    c.setX(200).setY(200);
+    c.setFillColor(ColorName.BLUE); // make the Circle blue when it's done
+  }
+};
+IAnimationHandle handle = c.animate(callback);
+```
+
+= AnimationManager =
+
+AnimationManager is the class that actually runs the animations. It provides methods for adding animations and starting them. Note that the <code>animate</code> methods of [[Shape]]s and [[Node#Group|Group]]s are just convenience methods that interact with the AnimationManager, 
+e.g. this is how one of the [[Shape]] methods is implemented:
+
+```java
+public IAnimationHandle animate(AnimationTweener tweener, AnimationProperties properties, int duration)
+{
+  AnimationManager manager = AnimationManager.getInstance();
+  IAnimationHandle handle = manager.add(this, tweener, properties, duration, null);
+  handle.run();
+  return handle;
+}
+```
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/animation/AnimationManager.html AnimationManager Javadoc]
+
+= Future Plans =
+
+The animation framework is not finished. We intend to enhance it in the next major release. 
+Stay tuned!
+
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:animation_frame Animation Frame demo]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:tweener Tweener demo]
+[[images/hand-point.png]]  [[Transform#3 Point Transform|3 Point Transform]]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:transform_3_points Transform 3 points demo]

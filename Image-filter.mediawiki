@@ -1,0 +1,62 @@
+[[images/ImageFilter_Hierarchy.png|right|frame|ImageFilter class hierarchy]]
+
+Filters allow you to produce a new image. This is typically done by applying a mathematical algorithm to the source image.
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:image_filter Image Filter demo]
+
+= Built In Types =
+
+Lienzo comes with a variety of built-in image filters. They can be used out of the box to create a number of effects for images.
+
+== Average Gray Scale ==
+
+[[images/hand-point.png]] [http://en.wikipedia.org/wiki/Grayscale Gray Scale]
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/AverageGrayScaleImageDataFilter.html Average Gray Filter Javadoc]
+
+== Blur ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/BlurImageDataFilter.html Blur Filter Javadoc]
+
+== Brightness ==
+
+Valid brightness values are between -1 and 1.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/BrightnessImageDataFilter.html Brightness Filter Javadoc]
+
+== Color Luminosity ==
+
+The color luminosity filter allows for a color to be passed in and be used during the creation of the filter. The color can be a valid [[Color#CSS Color String|CSS Color String]] or [[Color|IColor]] (i.e. [[Color]] or [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/ColorName.html ColorName Javadoc]).
+
+[[images/hand-point.png]] [[Color]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/ColorName.html ColorName Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/ColorLuminosityImageDataFilter.html Color Luminosity Filter Javadoc]
+
+== Lightness Gray ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/LightnessGrayScaleImageDataFilter.html Lightness Gray Filter Javadoc]
+
+== Luminosity Gray ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/LuminosityGrayScaleImageDataFilter.html Luminosity Gray Filter Javadoc]
+
+== RGB Ignore Alpha ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/RGBIgnoreAlphaImageDataFilter.html RGB Ignore Filter Javadoc]
+
+== RGB  ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/RGBImageDataFilter.html RGB Filter Javadoc]
+
+== Channel Brightness ==
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/ChannelBrightnessImageDataFilter.html Filter Channel Brightness Filter Javadoc]
+
+= Create your own filters =
+
+It is very simple to create your own filter. All you have to do is:
+
+* Create a new class that implements
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/image/ImageDataFilter.html ImageDataFilter Javadoc]
+
+* Override the filter method and provide your own implementation.

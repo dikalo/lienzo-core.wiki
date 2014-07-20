@@ -1,0 +1,183 @@
+This page lists the attributes that are shared by most of the [[Node]] classes. See [[Shape#Shape Attributes|Shape Attributes]] for the attributes that are specific to each [[Shape]].
+
+TODO: indicate which attributes apply to which node types (i.e. IPrimitive, IDrawable, Shape, Group)
+
+
+= Basic attributes =
+
+These are the basic attributes that are shared between various [[Node]] classes.
+
+{| class="wikitable"
+! Attribute !! Shape !! Group !! Layer !! Viewport
+|-
+| ID || X || X || X || X
+|-
+| visible || X || X || X || -
+|-
+| listening || X || X || X || -
+|-
+| alpha || X || X || - || -
+|-
+| fillColor, fillGradient || X || - || - || -
+|-
+| strokeColor, strokeWidth || X || - || - || -
+|-
+| dashArray || X || - || - || -
+|-
+| lineJoin, miterLimit, lineCap || X || - || - || -
+|-
+| shadow || X || - || - || -
+|-
+| draggable, dragConstraint, dragBounds || X || X || - || -
+|-
+| x, y (location) || X || X || - || -
+|-
+| rotation, scale, shear, offset || X || X || - || -
+|-
+| transform || X || X || X || X
+|}
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/Attribute.html Attribute Javadoc]
+
+== ID ==
+
+''Not used yet.''
+
+== visible ==
+
+Whether the Node is visible. Default: true.
+
+== listening ==
+
+Whether the Node can receive events. Default: true.
+
+If false, the Node can't be dragged (even if <code>draggable</code> is true!)
+
+[[images/hand-point.png]] See [[Events]] and [[Picking]].
+
+== fillColor ==
+
+If specified, the [[Shape]] will be filled with this [[Color]].
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:stroke_and_filling Stroke And Filling demo].
+
+== fillGradient ==
+
+If specified, the [[Shape]] will be filled with one of these gradients.
+
+[[images/hand-point.png]] See [http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#fill-and-stroke-styles HTML 5 Canvas] specification for details.
+
+=== RadialGradient ===
+
+Represents a radial gradient that paints along the cone given by the circles represented by the arguments.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/RadialGradient.html RadialGradient Javadoc]
+
+=== LinearGradient ===
+
+Represents a linear gradient that paints along the line given by the coordinates represented by the arguments.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/LinearGradient.html LinearGradient Javadoc]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:gradients Gradients demo].
+
+=== PatternGradient ===
+
+Uses the given image and repeats in the direction(s) given by the repetition argument.
+
+Repetition values are specified with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/FillRepeat.html enum FillRepeat]: REPEAT (both directions), REPEAT_X (horizontal only), REPEAT_Y (vertical only), and NO_REPEAT (neither). If the repetition argument is empty, the value REPEAT is used.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/PatternGradient.html PatternGradient Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/FillRepeat.html FillRepeat Javadoc] 
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:patterns Patterns demo].
+
+== alpha ==
+
+Also called ''opacity'', the alpha value is applied to shapes and images when they are drawn.
+
+The value must be in the range from 0.0 (fully transparent) to 1.0 (fully opaque, i.e. not transparent).
+
+You can get a similar result by setting the alpha value in [[Color]].
+
+== strokeColor ==
+
+If specified, the outline of the shape will be drawn in this color using [[#strokeWidth|strokeWidth]] as the line width.
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:stroke_and_filling Stroke And Filling demo].
+
+== strokeWidth ==
+
+The line width of a Shape's outline. Default: 1 (pixel.)
+
+== dashArray ==
+
+If specified, the [[Shape#PolyLine|PolyLine]]  or [[Shape#Line|Line]] will be drawn as a dashed line.
+The dash array is an array of double values and specifies how the dashes are drawn.
+Values with an even index are drawn and values with an odd index are not.
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
+
+== lineJoin ==
+
+Specifies how the connection of individual line segments of a [[Shape#PolyLine|PolyLine]]will be drawn.
+Values are specified with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/LineJoin.html enum LineJoin]: ROUND, BEVEL, MITER (default).
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/LineJoin.html LineJoin Javadoc]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:line_joins Line Joins demo].
+
+== miterLimit ==
+
+The miterLimit property determines the maximum miter length, i.e. the distance between the inner corner and the outer corner where two lines meet. The miterLimit property only applies when the lineJoin attribute is <code>MITER</code>.
+
+The miter length grows bigger as the angle of the corner gets smaller. The miterLimit prevents the miter length from growing too long.
+
+If the miter length exceeds the miterLimit value, the corner will be displayed as lineJoin type <code>BEVEL</code>.
+
+[[images/hand-point.png]]  [http://www.w3schools.com/tags/canvas_miterlimit.asp Canvas miterLimit attribute]
+
+== lineCap ==
+
+Specifies how the ends of a [[Shape#PolyLine|PolyLine]] will be drawn.
+Values are specified with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/type/LineCap.html enum LineCap]: BUTT (default), ROUND, SQUARE.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/LineCap.html LineCap Javadoc]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:line_caps Line Caps demo].
+
+== shadow ==
+
+If specified, a shadow will be drawn underneath the Shape.
+
+The Shadow object has the following attributes: color (either a Color string, a [[Color]] or [[Color|ColorName]]), blur factor and (x,y) offset.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/Shadow.html Shadow Javadoc]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:shadows Shadows demo].
+
+= Dragging related attributes =
+
+== draggable == 
+
+Whether the node can be dragged. Default: false.
+
+Note that the <code>listening</code> attribute must be set to true as well, for dragging to work. 
+
+[[images/hand-point.png]] See [[Dragging#Drag related attributes|Dragging]].
+
+== dragConstraint ==
+
+Whether the node can only be dragged horizontally (HORIZONTAL), vertically (VERTICAL) or in both directions (NONE). Default: NONE.
+
+[[images/hand-point.png]] See [[Dragging#Drag related attributes|Dragging]].
+
+== dragBounds ==
+
+Restricts the [[Node]]'s location to a rectangular region. Default: null (no restrictions.)
+
+[[images/hand-point.png]] See [[Dragging#Drag related attributes|Dragging]].
+
+= Transform related attributes =
+
+== x, y, (location), rotation, scale, shear, offset and transform ==
+
+x, y, (location), rotation, scale, shear, offset and transform determine where the [[Node]]
+is located and whether it is rotated, mirrored or sheared.
+
+[[images/hand-point.png]] See [[Shape Transformations]] for details.

@@ -1,0 +1,41 @@
+= Maven =
+
+Stable:
+
+```xml
+<dependency>
+    <groupId>com.emitrom</groupId>
+    <artifactId>lienzo-core</artifactId>
+    <version>1.2-RELEASE</version>
+</dependency>
+```
+
+SnapShot:
+```xml
+<repositories>
+    <repository>
+    <id>sonatype</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+    </repository>
+</repositories>
+
+<dependency>
+    <groupId>com.emitrom</groupId>
+    <artifactId>lienzo-core</artifactId>
+    <version>1.2-SNAPSHOT</version>
+</dependency>﻿
+```
+= Jar =
+
+* Download jar from maven central
+* Create a new [http://developers.google.com/web-toolkit Google Web Toolkit] project
+* Add lienzo-[version].jar to the project's classpath (note that since Lienzo is strictly a UI library, you do NOT have to put it under WEB-INF/lib)
+* In your [http://developers.google.com/web-toolkit Google Web Toolkit] project, inherit the com.emitrom.lienzo.Lienzo module 
+
+```xml
+<inherits name='com.emitrom.lienzo.Lienzo' />
+```
+
+After these steps are performed, you are ready to start writing a Lienzo-based application.
+
+See [[Hello World]] for an example of a simple Lienzo based application.

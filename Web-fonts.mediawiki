@@ -1,0 +1,79 @@
+The WebFontLoader API is part of the [[Pilot User Manual|Pilot]] API library.
+To use it in [[Lienzo User Manual|Lienzo]], make sure you [[Install Pilot|install]] it properly. 
+
+If you want to use web fonts in the [[Node Attributes#fontFamily|fontFamily]] attribute of Lienzo [[Shape#Text|Text]] nodes, you can load these fonts via the WebFontLoader class.
+
+WebFontLoader provides a wrapper around the 
+[http://developers.google.com/webfonts/docs/webfont_loader WebFont Loader] API developed by Google and TypeKit.
+
+See also:
+<br>
+[[images/hand-point.png]]  [http://www.w3.org/TR/css3-fonts/ CSS3 Fonts specification]
+<br>
+[[images/hand-point.png]]  [http://developers.google.com/webfonts/docs/webfont_loader Google's WebFont Loader API]
+<br>
+[[images/hand-point.png]]  [http://developers.google.com/webfonts/docs/getting_started#Syntax Syntax for Google font families]
+<br>
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:fonts Fonts demo]
+<br>
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/util/WebFontLoader.html WebFontLoader Javadoc]
+<br>
+
+'''''Make sure you use it in the onModuleLoad method of the EntryPoint of your GWT application''''', or it may not load the fonts. We've also seen it failing to load when you have certain style rules in your CSS files,
+see [https://github.com/typekit/webfontloader/issues/70 WebFont Loader issue list].
+
+Typical usage:
+```java
+public void onModuleLoad()
+{
+     WebFonts webFonts = new WebFonts();
+     webFonts.addGoogleFamily("Open Sans", "Josefin Slab", "Arvo");
+     webFonts.addTypeKitId("mykitid1", "mykitid2");
+     webFonts.addAscenderKey("myAscenderKey");
+     webFonts.addAscenderFamily("AscenderSans:bold,bolditalic,italic,regular");
+     
+     WebFontLoader.loadFonts(true, webFonts, new Runnable() {
+         public void run() {
+             init(); // start the rest of your app
+         }
+     });
+}
+```
+
+The Runnable will be called when it's done loading the fonts, regardless of whether it actually succeeded or not.
+If you need finer control on whether it (partially) succeeded or completely failed, or if you need to know 
+which fonts didn't load, implement the WebFontHandler and use the <code>loadFonts</code> method that takes a WebFontHandler. There's also a variant that takes two Runnables, one for the <code>active</code> callback and one for the <code>inactive</code> callback.
+
+
+It should invoke the following callbacks:
+* loading - indicates that the Google WebFont Loader script started
+* fontLoading - when it starts to load a font
+* fontActive - when it succeeded in loading a font
+* fontInactive - when it failed to load the font
+* active - when it's done loading all the fonts and at least one font loaded successfully
+* inactive - when it's done loading and none of the fonts loaded successfully
+
+
+When a font is loaded successfully (<code>fontActive</code>), WebFontLoader adds it to a map,
+which you can query with <code>WebFonts.getActiveFonts()</code>. 
+Similarly, inactive fonts can be queried via <code>WebFonts.getInactiveFonts()</code>.
+
+Note that the script times out after 5 seconds, so for every font that didn't load
+yet, it will then call <code>fontInactive</code>.
+
+As always, when using web fonts, make sure you provide "backup fonts" in your font definitions, 
+just in case a font didn't load, e.g.
+```java
+Text text = new Text(5, 5, "Some text");
+text.setFontFamily("Fancy Web Font, serif");
+```
+In this example, we used Web Fonts in a [[Shape#Text|Lienzo Text node]]. 
+
+Note that WebFontLoader can't be used more than once in an application!
+
+= Debugging the loading process with the Developer Console =
+
+If you specify a <code>debug</code> value of <code>true</code> it will print debug messages for each of the callbacks
+to the Developer Console (e.g. in FireFox or Chrome.)
+This is what a successful load looks like in the Chrome Developer Console:
+[[images/WebFontLoader_ConsoleOutput.png]]

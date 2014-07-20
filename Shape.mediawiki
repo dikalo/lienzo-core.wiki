@@ -1,0 +1,434 @@
+Shape is a type of [[Node]] that implements [[Node#IDrawable|IDrawable]] and [[Node#IPrimitive|IPrimitive]].
+It can be added to [[Node#Group|Group]]s.
+
+= Shape Attributes =
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| [[Node Attributes#visible|visible]] || Whether the node is visible (default: true)
+|-
+| [[Node Attributes#listening|listening]] || Whether the node is listening for events (default: false)
+|-
+| [[Node Attributes#fillColor|fillColor]] || Fill color
+|-
+| [[Node Attributes#fillGradient|fillGradient]] || Gradient used to fill the shape (or lines), i.e. RadialGradient, LinearGradient or PatternGradient
+|-
+| [[Node Attributes#alpha|alpha]] || Opacity
+|-
+| [[Node Attributes#strokeColor|strokeColor]] || Stroke color
+|-
+| [[Node Attributes#strokeWidth|strokeWidth]] || Stroke width (default: 1)
+|-
+| [[Node Attributes#shadow|shadow]] || Draws a shadow under the shape
+|-
+| [[Node Attributes#draggable|draggable]] || Whether the node can be dragged
+|-
+| [[Node Attributes#dragConstraint|dragConstraint]] || Whether the node can be dragged HORIZONTAL, VERTICAL or in BOTH directions
+|-
+| [[Node Attributes#dragBounds|dragBounds]] || Restricts the (rectangular) region that a node can be dragged inside of
+|}
+
+And these attributes define the location and geometry of the Shape:
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| [[Node Attributes#x|x]] || X position
+|-
+| [[Node Attributes#y|y]] || Y position
+|-
+| [[Node Attributes#rotation|rotation]] || Rotation (in radians)
+|-
+| [[Node Attributes#scale|scale]] || Scale (sx, sy)
+|-
+| [[Node Attributes#shear|shear]] || Shear factors (shx, shy)
+|-
+| [[Node Attributes#offset|offset]] || Translation offset (dx,dy)
+|-
+| [[Node Attributes#transform|transform]] || Affine transformation
+|}
+
+[[images/hand-point.png]] See [[Node Attributes]] and [[Shape Transformations]] for details.
+
+= Shape Types =
+
+== Circle ==
+
+Circle is a Shape with a radius. 
+Its center point is initially at (0,0) which is relative to its parent's coordinate system.
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| radius || Radius of the Circle
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Circle.html Circle Javadoc]
+
+== Rectangle ==
+
+Rectangle has a <code>width</code> and a <code>height</code>. The top-left corner is initially at (0,0).
+
+Rectangle can have rounded corners by specifying a <code>cornerRadius</code>.
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| width || Width of the Rectangle
+|-
+| height ||Height of the Rectangle
+|-
+| cornerRadius || (optional) Radius of the rounded corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Rectangle.html Rectangle Javadoc]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:rounded_corner_rectangle Rounded Corner Rectangle demo].
+
+== Line ==
+
+Line is a (single) straight line segment between two points. See also [[#PolyLine|PolyLine]].
+
+To create a dashed Line, use one of the [[Node Attributes#dashArray|setDashArray]] methods. 
+See [[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || two points
+|-
+| [[Node Attributes#dashArray|dashArray]] || (optional) For dashed lines
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|-
+| [[Node Attributes#lineCap|lineCap]] || (optional) Defines how the ends of the Line will be drawn
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Line.html Line Javadoc]
+
+== Text ==
+
+A Text node displays a Text string. 
+[[images/hand-point.png]] See [[Web Fonts]] for how to draw strings with web fonts.
+
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| text || The text string that will be displayed.
+|-
+| textSize || Text size in "points". E.g. if the value is 12, the value will be "12pt". Default: 48.
+|-
+| fontStyle || Combines the following CSS font properties: [http://www.w3schools.com/cssref/pr_font_font-style.asp font-style], [http://www.w3schools.com/cssref/pr_font_weight.asp font-weight] and [http://www.w3schools.com/cssref/pr_font_font-variant.asp font-variant]. 
+
+Multiple values can be concatenated, separated with spaces. 
+Here are some examples: "normal", "italic", "bold", "italic bold", "oblique", "oblique bold"
+
+Default: "normal"
+|-
+| fontFamily || One or more font families can be defined, separated by commas, e.g. "Verdana, serif".
+
+Web Fonts are supported and can be loaded with the [[Web Fonts|WebFontsLoader]].
+
+Default: "Verdana"
+|-
+| textAlign || Defines the horizontal alignment of the Text node relative to its (x,y) location.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/TextAlign.html TextAlign Javadoc]: CENTER, END, LEFT, RIGHT, START (default)
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:horizontal_text_alignment Horizontal Alignment demo].
+|-
+| textBaseline || Defines the vertical alignment of the Text node relative to its (x,y) location.
+
+[[images/hand-point.png]]  [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/TextBaseLine.html TextBaseline Javadoc]: ALPHABETIC (default), BOTTOM, HANGING, IDEOGRAPHIC, MIDDLE, TOP
+
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:vertical_text_alignment Vertical Text Alignment demo].
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Text.html Text Javadoc]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:fonts Fonts demo]
+[[images/hand-point.png]] [[Web Fonts]]
+
+=== TextMetrics ===
+
+The <code>Text.measure(String)</code> method returns the width and height of the specified String in pixels.
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:measure_text Measure Text demo]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:text_around_arc Text Around Arc demo]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/TextMetrics.html TextMetrics Javadoc]
+
+== Arc ==
+[[images/positive_angle.jpg|right|frame|caption|Start and end angles are measured clockwise from the positive X-axis]]
+
+Arcs are defined by a radius, a start angle, an end angle and a drawing direction (either clockwise or counterclockwise). The center of the circle is initially at (0,0). The angles are specified in radians. 
+In the example below, the drawing direction is clockwise from the start angle &alpha; to the end angle &beta;.
+
+[[images/Arc.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| radius || Radius of the circle that the Arc is part of
+|-
+| startAngle || Start angle of the Arc
+|-
+| endAngle || End angle of the Arc 
+|-
+| counterClockwise || Whether the Arc is drawn clockwise (false) or counter clockwise (true)
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic  Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Arc.html Arc Javadoc]
+
+== Slice ==
+
+Slices are defined similar to Arcs, but they are partially filled. Great for making pie charts or pacman.
+
+[[images/Pizza.jpg]]
+[[images/pacman.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| radius || Radius of the circle that the arc is part of
+|-
+| startAngle || Start angle of the arc
+|-
+| endAngle || End angle of the arc 
+|-
+| counterClockwise || Whether the arc is drawn clockwise (false) or counter clockwise (true)
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Slice.html Slice Javadoc]
+
+== Ellipse ==
+
+An Ellipse is defined by a width and a height. The center is initially at (0,0).
+
+[[images/Ellipse.png]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| width || Width of the Ellipse
+|-
+| height ||Height of the Ellipse
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Ellipse.html Ellipse Javadoc]
+
+== PolyLine ==
+
+A PolyLine is a continuous line composed of one or more straight line segments.
+
+To create a dashed PolyLine, use one of the setDashArray() methods. 
+See [[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || Two or more points
+|-
+| [[Node Attributes#dashArray|dashArray]] || (optional) For dashed lines
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|-
+| [[Node Attributes#lineCap|lineCap]] || (optional) Defines how the ends of the PolyLine will be drawn
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/PolyLine.html PolyLine Javadoc]
+
+== Polygon ==
+
+A Polygon is a plane figure that is bounded by a closed path, 
+composed of a finite sequence of straight line segments.
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || Three or more points
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Polygon.html Polygon Javadoc]
+
+== Triangle ==
+
+A Triangle is a Polygon with three sides.
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || Three points
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Triangle.html Triangle Javadoc]
+
+== QuadraticCurve ==
+
+A QuadraticCurve is a Bézier curve defined by a context point (P0), a control point (P1) and an end point (P2).
+
+[[images/QuadraticCurve.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || Three points (P0, P1, P2)
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic  Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/QuadraticCurve.html QuadraticCurve Javadoc]
+
+== BezierCurve ==
+
+A BezierCurve is a cubic Bézier curve defined by two anchor points (or end points, i.e. A and D in the example below) and two control points (B and C.)
+
+[[images/BezierCurve.jpg]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| points || Four points (A, B, C, D)
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/BezierCurve.html BezierCurve Javadoc]
+
+== RegularPolygon ==
+
+A RegularPolygon is defined by a radius and the number of sides. The center is initially at (0,0).
+
+The [[Node Attributes#lineJoin|lineJoin]] attribute defines how the connections of the line segments will be drawn. 
+
+[[images/RegularPolygon.png]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| radius || Radius of the (outer) circle
+|-
+| sides || The number of sides (greater than 2)
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/RegularPolygon.html RegularPolygon Javadoc]
+
+== Star ==
+
+A Star is defined by an inner radius, an outer radius and the number of points. The center is initially at (0,0).
+
+The [[Node Attributes#lineJoin|lineJoin]] attribute defines how the connections of the line segments will be drawn. 
+
+[[images/Star_Radii.png]]
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| innerRadius || Inner radius
+|-
+| outRadius || Outer radius
+|-
+| starPoints || The number of points
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Star.html Star Javadoc]
+
+== Parallelogram ==
+
+A Parallelogram a type of polygon is defined by a width, a height and a skew factor.
+A skew factor of 0 draws sides that form a 90 degree angle, resulting in a rectangle.
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| width || Width of the Parallelogram (if skew factor was 0)
+|-
+| outRadius || Height of Parallelogram (if skew factor was 0)
+|-
+| skew || Skew factor
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+[[images/hand-point.png]] [[Node Attributes|Basic Node Attributes]]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Parallelogram.html Parallelogram Javadoc]
+
+== Arrow ==
+
+An Arrow a type of polygon, defined by the following attributes:
+
+{| class="wikitable"
+! Attribute !! Description
+|-
+| startPoint || Start of the arrow
+|-
+| endPoint || Tip of the arrow
+|-
+| baseWidth || Width of the base (shaft) of the arrow
+|-
+| headWidth || Width of the arrow head (at the widest point)
+|-
+| arrowAngle || Angle between the midline and the outer diagonal
+|-
+| baseAngle || Angle between the outer diagonal and the inner diagonal
+|-
+| arrowType || Whether the arrow head is AT_END (regular arrow), AT_START or AT_BOTH_ENDS.<br>If the arrowType is AT_END_TAPERED and AT_START_TAPERED, then the start of the arrow is pointy, rather than flat.
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the line segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|}
+
+{| class="wikitable"
+| [[images/Arrow.png]]
+| [[images/TaperedArrow.png]]
+|-
+| arrowType is AT_END || arrowType is AT_END_TAPERED
+|}
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:arrows Arrows demo]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:arrow_attributes Arrow Attributes demo]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Arrow.html Arrow Javadoc]
+
+== Picture ==
+
+Picture wraps an HTML image. See [[Picture]] for details.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Picture.html Picture Javadoc]
+
+== Movie ==
+
+Movie wraps a video. See [[Movie]] for details.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Movie.html Movie Javadoc]

@@ -1,0 +1,298 @@
+= LienzoPanel =
+
+[[images/Node_Hierarchy.png|right|frame|Node class hierarchy]]
+LienzoPanel is a GWT widget that extends the GWT 
+[http://google-web-toolkit.googlecode.com/svn/javadoc/latest/com/google/gwt/user/client/ui/FocusPanel.html FocusPanel] 
+class, that makes its contents focusable, and adds the ability to catch mouse and keyboard events.
+
+The LienzoPanel constructor takes two parameters, the width and height of the panel in pixels.
+It contains a [[#Viewport|Viewport]], which contains three [[#Scene|Scene]]s:
+the [[#Background Scene|Background Scene]], the [[#Main Scene|Main Scene]] and the [[#Drag Scene|Drag Scene]].
+
+[[#Scene|Scene]]s can contain one or more [[#Layer|Layer]]s. 
+* The [[#Background Scene|Background Scene]] contains at most one [[#Layer|Layer]], called the [[#Background Layer|Background Layer]]
+* The [[#Drag Scene|Drag Scene]] contains one [[#Layer|Layer]], called the [[#Drag Layer|Drag Layer]]
+* The [[#Main Scene|Main Scene]] can contain one or more [[#Regular Layer|(Regular) Layer]]s
+
+[[#Layer|Layer]]s contain [[#IPrimitive|IPrimitive]] nodes, such as [[#Group|Group]]s and [[Shape]]s.
+[[#Group|Group]]s may contain additional [[Shape]]s and [[#Group|Group]]s.
+[[#GridLayer|GridLayer]]s are Layers that draw an additional Grid behind their child nodes.
+ 
+[[#IPrimitive|IPrimitive]] nodes have the following attributes that allow them to be placed and transformed: 
+x, y, rotation, scale, shear, offset and transform.
+In addition, they can be drawn (see [[#IDrawable|IDrawable]]), selected (a.k.a. [[Picking|picked]]), 
+dragged (see [[Dragging]]), animated (see [[Animation]]), change visibility and listen for [[Events|events]].
+
+[[#Viewport|Viewport]], [[#Scene|Scene]], [[#Layer|Layer]] and [[#Group|Group]] are <code>ContainerNodes</code> (i.e. they can have child nodes.) 
+
+[[Shape]] and ContainerNode are types of <code>Nodes</code>.
+
+See the class hierarchy diagram with Node and its subclasses on the right.
+
+[[images/Node_Containment_Hierarchy.png|Node Containment Hierachy]]
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/widget/LienzoPanel.html LienzoPanel Javadoc]
+
+= Viewport =
+
+The Viewport contains the visible [[#Layer|Layer]]s, organized in [[#Scene|Scene]]s.
+
+The transform attribute of the Viewport (i.e. [[Shape Transformations#Viewport Transform|Viewport Transform]]) defines the viewable area of [[Node#zoomable|zoomable]] Layers.
+
+TODO: mention [[Mediators]], resize handlers, [[Mediators#ViewportTransformChangedHandler|ViewportTransformChangedHandler]]
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Viewport.html Viewport Javadoc]
+
+== Viewport Attributes ==
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| transform  || See [[Node Attributes#|Transform related attributes]]
+|}
+
+Note that none of the other [[Node Attributes]] apply to Viewports.
+
+= Scene =
+
+[[images/crime_scene.jpg|right|frame|Wrong scene!]]
+The [[#Viewport|Viewport]] contains three Scenes:
+the [[#Background Scene|Background Scene]], the [[#Main Scene|Main Scene]] and the [[#Drag Scene|Drag Scene]].
+The [[#Background Scene|Background Scene]] is drawn first, then the [[#Main Scene|Main Scene]] and then the [[#Drag Scene|Drag Scene]].
+
+TODO:
+# why do we have Scenes?
+# why not put the Layers directly under the Viewport?
+# mention that none of the Node Attributes apply to Scenes
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Scene.html Scene Javadoc]
+
+== Background Scene ==
+
+The Background Scene has at most one Layer, called the [[#Background Layer|Background Layer]].
+
+The sole purpose of the Background Scene is to make it easy for users to create a Layer with "static" graphics that is drawn behind the [[#Regular Layers|Regular Layers]].
+
+== Main Scene ==
+
+The Main Scene contains one or more [[#Regular Layer|Regular Layer]]s with [[#IPrimitive|IPrimitive]] nodes.
+This is where you would add nodes with which you can interact, e.g. 
+buttons, sliders, graphs of nodes that can be dragged, charts, etc.
+
+The Main Scene can be accessed with:
+```java
+LienzoPanel panel = new LienzoPanel();
+Viewport viewport = panel.getViewport();
+Scene mainScene = viewport.getScene();
+// or:
+Scene mainScene = panel.getScene();
+```
+
+To create a Regular Layer and add it to the Main Scene:
+```java
+LienzoPanel panel = new LienzoPanel();
+Layer layer = new Layer();
+panel.getScene().add(layer);
+// or
+panel.add(layer);
+```
+
+== Drag Scene ==
+
+The Drag Scene has only one [[#Layer|Layer]], called the [[Node#Drag Layer|Drag Layer]].
+It is used when drawing [[#IPrimitive|IPrimitive nodes]] that are being dragged or during rubber banding operations, 
+e.g. when stretching or rotating a shape in a node editor.
+
+= Layer =
+
+A Layer may contain multiple [[#IPrimitive|IPrimitive]] nodes, such as [[#Group|Group]]s and [[Shape]]s.
+
+Each Layer has its own HTML5 canvas element
+(see [http://google-web-toolkit.googlecode.com/svn/javadoc/2.2/com/google/gwt/dom/client/CanvasElement.html|GWT CanvasElement]).
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Layer.html Layer Javadoc]
+
+== Layer Attributes ==
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| [[Node Attributes#visible|visible]] || Whether the Layer is visible (default: true.)
+|-
+| [[Node Attributes#listening |listening]] || Whether the Layer is listening for events (default: false.) 
+|-
+| clearLayerBeforeDraw || Whether to clear the Layer (i.e. erase the graphics) before drawing (default: true.)
+TODO: provide example of when you would set it to false
+|-
+| <div id="zoomable">zoomable</div> || Whether [[Mediators#Zooming|zoom]] and [[Mediators#Panning|pan]] operations on the [[Node#Viewport|Viewport]] should affect the Layer (default: true.) 
+If true, the [[Shape Transformations|Transform]] of the [[Node#Viewport|Viewport]] is taken into account when the Layer is drawn.
+<br>Set this to false, if the Layer contains "static" nodes, such as the high-score text in a video game.
+|-
+| x, y, (location), rotation, scale, shear, offset and transform  || See [[Node Attributes#|Transform related attributes]]
+|}
+
+[[images/hand-point.png]] See [[Node Attributes]] for additional info.
+
+== Regular Layer ==
+
+[[#Layer|Layer]]s in the [[#Main Scene|Main Scene]] are called ''Regular Layers''.
+Regular Layers are different from the [[#Background Layer|Background Layer]] in that they support [[Picking]] and [[Dragging]] of [[#IPrimitive|IPrimitive nodes]] and may respond to [[Events]].
+
+To create a Regular Layer and add it to the Main Scene:
+```java
+LienzoPanel panel = new LienzoPanel();
+Layer layer = new Layer();
+panel.getScene().add(layer);
+// or
+panel.add(layer);
+```
+
+== Selection Layer ==
+
+Regular Layers have a secondary Layer, called the ''Selection Layer'', where the toolkit draws the silhouette of each shape in a unique color. This makes it easy to find where each [[Shape]] was drawn during [[Dragging]] and [[Picking]] operations.
+
+[[images/hand-point.png]] See [[Picking]] for a detailed description.
+
+== Drag Layer ==
+The [[#Drag Scene|Drag Scene]] has a special layer called ''Drag Layer''.
+The Drag Layer is always drawn on top of all other Layers. 
+
+It can be used for drawing temporary graphics, e.g. [[Mediators#Zooming|zoom boxes]] or rubberbanding graphics.
+It is used when Nodes are dragged with the built-in [[Dragging|drag mechanism]].
+
+The Main Scene can be accessed with:
+```java
+LienzoPanel panel = new LienzoPanel();
+Viewport viewport = panel.getViewport();
+Layer dragLayer = viewport.getDragLayer();
+// or:
+Layer dragLayer = panel.getDragLayer();
+```
+
+== Background Layer ==
+
+The ''Background Layer'' is part of the [[#Background Scene|Background Scene]] and is drawn behind all other Layers. 
+
+It is really just a [[#Regular Layer|Regular Layer]], except it doesn't receive events, so [[Picking]] and [[Dragging]] won't work here.
+
+You can set the Background Layer with:
+```java
+LienzoPanel panel = new LienzoPanel();
+Viewport viewport = panel.getViewport();
+Layer backgroundLayer = new Layer();
+viewport.setBackgroundLayer(backgroundLayer);
+// or
+panel.setBackgroundLayer(backgroundLayer);
+```java
+
+Note that moving a [[#Regular Layer|(Regular) Layer]] to the back in the [[#Main Scene|Main Scene]] can be achieved with:
+```java
+Layer layer = new Layer();
+viewport.getScene().add(layer); // add Layer to the Main Scene
+layer.moveToBottom();           // move it to the back
+```
+
+And switching off events notifications and [[#Selection Layer|Selection Layer]] overhead can be done with:
+```java
+layer.setListening(false);
+```java
+
+== GridLayer ==
+
+[[images/Grid_Layer_Annotated.png|frame|right|Grid Layer]]
+
+GridLayer is a Layer that can be used a [[#Regular Layer|Regular Layer]] or a [[#Background Layer|Background Layer]]. It basically draws grid lines behind its child nodes.
+
+For each direction (X for vertical lines) and (Y for horizontal lines)
+you may define a primary line and a secondary line.
+
+For instance, you could draw a primary line every 200 pixels and a secondary line every 50 pixels. 
+
+We're assuming that the primary cell size is a multiple of the secondary cell size (in the same direction.)
+
+The strokeWidth of the lines is impervious to any transforms defined on the Layer or its Viewport,
+i.e. a 1 pixel line will always show as a 1 pixel line, regardless of how far you zoomed in or out.
+
+You can use the [[Shape#Line|Line]] class to define the grid lines, so any Line attributes are allowed, including dashed lines. 
+
+Note that the empty GridLayer constructor does not add any [[Shape#Line|Line]]s, so you will not see a grid unless you add some [[Shape#Line|Line]]s.
+
+Here's the code that produced the GridLayer in the image above:
+<div style="clear:both;"></div>
+
+```java
+LienzoPanel panel = new LienzoPanel();
+
+Line line1 = new Line(0, 0, 0, 0).setStrokeColor(ColorName.BLUE);  // primary line
+Line line2 = new Line(0, 0, 0, 0).setStrokeColor(ColorName.GREEN); // secondary line
+line2.setDashArray(2, 2); // the secondary lines are dashed lines
+
+// Use primary and secondary lines in both directions.
+// Primary lines every 200 pixels, secondary lines every 50 pixels
+GridLayer gridLayer = new GridLayer(200, line1, 50, line2);
+panel.add(gridLayer);
+```
+
+=== GridLayer Attributes ===
+
+In addition to the [[#Grid Attributes|Grid Attributes]], GridLayer also supports:
+{| class="wikitable"
+! Attributes !! Description
+|-
+| primarySizeX  || Width of the primary grid cells
+|-
+| primaryLineX || [[Shape#Line|Line]] used for drawing the vertical primary lines 
+|-
+| primarySizeY  || Height of the primary grid cells
+|-
+| primaryLineY || [[Shape#Line|Line]] used for drawing the horizontal primary lines 
+|-
+| secondarySizeX  || Width of the secondary grid cells
+|-
+| secondaryLineX || [[Shape#Line|Line]] used for drawing the vertical secondary lines 
+|-
+| secondarySizeY  || Height of the secondary grid cells
+|-
+| secondaryLineY || [[Shape#Line|Line]] used for drawing the horizontal secondary lines 
+|}
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/GridLayer.html GridLayer Javadoc]
+
+= IPrimitive =
+
+IPrimitive nodes have the following attributes that allow them to be placed and transformed: 
+x, y, rotation, scale, shear, offset and transform.
+In addition, they can be drawn (see [[#IDrawable|IDrawable]]), selected (a.k.a. [[Picking|picked]]), 
+dragged (see [[Dragging]]), animated (see [[Animation]]), change visibility and listen for events.
+
+There are two types of primitive nodes, [[Shape]]s (such a Circle, Rectangle, etc.)
+and [[#Group|Group]]s.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/IPrimitive.html IPrimitive Javadoc]
+
+== Group ==
+
+Groups are [[#IPrimitive|IPrimitive nodes]] that may contain other IPrimitive nodes, such as [[Shape]]s and Groups. 
+There is no restriction on how many levels deep Groups can be nested.
+Groups can be added to Groups and to [[#Layer|Layer]]s.
+
+[[images/hand-point.png]] See [[Node Attributes]] for which attributes apply to Groups.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Group.html Group Javadoc]
+
+== Shape ==
+
+[[Shape]]s can be added to [[#Group|Group]]s and [[#Layer|Layer]]s.
+
+See [[Shape]] for details of the various Shapes: [[Shape#Circle|Circle]], [[Shape#Rectangle|Rectangle]], [[Shape#Line|Line]], [[Shape#Text|Text]], [[Shape#Arc|Arc]], [[Shape#Slice|Slice]], [[Shape#Ellipse|Ellipse]], [[Shape#PolyLine|PolyLine]], [[Shape#Polygon|Polygon]], [[Shape#Triangle|Triangle]], [[Shape#QuadraticCurve|QuadraticCurve]], [[Shape#BezierCurve|BezierCurve]], [[Shape#RegularPolygon|RegularPolygon]], [[Shape#Star|Star]], [[Shape#Parallelogram|Parallelogram]], [[Shape#Arrow|Arrow]],
+[[Picture]], [[Movie]]
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Shape.html Shape Javadoc]
+
+= IDrawable =
+
+Objects that implement IDrawable can be drawn, they can be made (in)visible and listen for [[Events|events]].
+All [[Node]]s extend IDrawable. 
+
+The IDrawable interface may become useful in the future. Right now it doesn't really do anything...
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/IDrawable.html IDrawable Javadoc]

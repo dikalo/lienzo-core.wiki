@@ -1,0 +1,170 @@
+Mediators can be used to intercept the events in the [[Node#Viewport|Viewport]] of a [[Node#LienzoPanel|LienzoPanel]], e.g. for zooming, panning or rubberbanding purposes.
+
+Mediators must implement the <code>IMediator</code> interface and are stored in a 
+<code>Mediators</code> object that maintains a list (or stack) of these mediators.
+
+{| style="color:#000000; border:solid 1px #A8A8A8; padding:2px; background-color:#F0F0E7; font-size:95%; vertical-align:middle; width: 300px;"
+| [[images/hand-point.png]] Mediators were introduced in Lienzo version 1.1
+|}
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Viewport.html Viewport Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/Mediators.html Mediators Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/IMediator.html IMediator Javadoc]
+
+= Mediators =
+
+The mediators for a [[Node#Viewport|Viewport]] can be accessed via the <code>ViewPort.getMediators()</code> method. The returned <code>Mediators</code> object maintains a list (or stack) of [[Mediators#IMediator|IMediator]]s.
+
+To insert a new mediator into the start of the list (at position 0), 
+use the <code>Mediators.push()</code> or <code>Viewport.pushMediator()</code> methods.
+To remove the first one, use the <code>Mediators.pop()</code> method.
+The <code>Mediators.add()</code> and <code>Mediators.remove()</code> methods can be used for more finer grained control.
+
+The mediators are processed in the order of the (internal) list. 
+When an event occurs in the [[Node#Viewport|Viewport]], 
+it first invokes the <code>handleEvent</code> method of each
+mediator, until one of them returns true (indicating that it accepted and processed the event.)
+See [[Events]] for the possible events that can be handled by a mediator.
+
+If there are no mediators, or none of them return true, the toolkit will determine if any primitives need to be dragged (see [[Dragging]]) or whether they have event handlers installed (see [[Events]].)
+
+= IMediator =
+
+The Lienzo toolkit provides several built-in mediators (see below), but you can create your own
+by implementing the <code>IMediator</code> interface.
+You can also extend <code>AbstractMediator</code>, which provides some common behavior, such as 
+[[Mediators#Event Filters|event filters]] and access to the [[Node#Viewport|Viewport]].
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/IMediator.html IMediator Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/AbstractMediator.html AbstractMediator Javadoc]
+
+= Zooming =
+
+Lienzo provides several built-in mediators for zoom support:
+
+{| class="wikitable"
+! Mediator !! Description || Javadocs
+|-
+| MouseBoxZoomMediator || Zooms in when the user drags a rectangular area ||
+[http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/MouseBoxZoomMediator.html MouseBoxZoomMediator]
+|-
+| MouseWheelZoomMediator || Zooms in or out when the mouse wheel is moved || 
+[http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/MouseWheelZoomMediator.html MouseWheelZoomMediator]
+|-
+| MouseSwipeZoomMediator || Zooms in or out when the user drags a point (in the viewport) to the left or right ||
+[http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/MouseSwipeZoomMediator.html MouseSwipeZoomMediator]
+|}
+
+When using these Mediators, make sure to set reasonable values for the <code>minScale</code>
+and <code>maxScale</code> attributes. The default values allow you to zoom in/out indefinitely
+which may cause problems when you try to zoom back the other way.
+
+Each zoom mediator modifies the [[Shape Transformations#Viewport Transform|Viewport Transform]].
+See [[Mediators#ViewportTransformChangedHandler|ViewportTransformChangedHandler]] for how to receive notifications when this Transform changes.
+
+= Panning =
+
+Panning refers to the horizontal and/or vertical scrolling of one or more [[Node#Layer|Layer]]s that are wider than the [[Node#Viewport|Viewport]],
+similar to dragging the mouse in Google Maps.
+
+Lienzo provides the following built-in mediators for pan support:
+
+{| class="wikitable"
+! Mediator !! Description || Javadocs
+|-
+| MousePanMediator || Scrolls the [[Node#Layer|Layer]]s in the [[Node#Viewport|Viewport]] when the mouse is dragged  ||
+[http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/MousePanMediator.html MousePanMediator]
+|}
+
+Each pan mediator modifies the [[Shape Transformations#Viewport Transform|Viewport Transform]].
+See [[Mediators#ViewportTransformChangedHandler|ViewportTransformChangedHandler]] for how to receive notifications when this Transform changes.
+
+= Event Filters =
+
+Some of the built-in mediators provide an easy way to filter events, e.g. 
+they will only react to events when a certain mouse button or modifier key is pressed.
+
+Multiple event filters can be combined with <code>EventFilter.and()</code>,
+<code>EventFilter.or()</code> and <code>EventFilter.not()</code> operations.
+To write a custom event filter, simply implement the <code>IEventFilter</code>
+interface.
+
+The following event filters are provided by the <code>EventFilter</code> class:
+{| class="wikitable"
+! Filter !! Event Type !! Description
+|-
+| ANY || any event || accepts all events
+|-
+| BUTTON_LEFT || mouse event || whether the left mouse button is pressed
+|-
+| BUTTON_MIDDLE || mouse event || whether the middle mouse button is pressed
+|-
+| BUTTON_RIGHT || mouse event || whether the right mouse button is pressed
+|-
+| CONTROL || mouse event || whether the Control key is pressed
+|-
+| SHIFT || mouse event || whether the Shift key is pressed
+|-
+| ALT || mouse event || whether the Alt key is pressed
+|-
+| META || mouse event || whether the Meta key is pressed
+|}
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/EventFilter.html EventFilter Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/mediator/IEventFilter.html IEventFilter Javadoc]
+
+== Example ==
+
+The following mediator zooms in and out when the mouse wheel is moved '''and''' when both the Shift and Control keys are pressed:
+```java
+viewport.pushMediator(new MouseWheelZoomMediator(EventFilter.SHIFT, EventFilter.CONTROL));
+```
+
+= ViewportTransformChangedHandler =
+
+The zoom and pan mediators all modify the [[Shape Transformations#Viewport Transform|Viewport Transform]].
+To receive notifications when that happens, register a ViewportTransformChangedHandler:
+```java
+viewport.addViewportTransformChangedHandler(new ViewportTransformChangedHandler() 
+{
+    @Override
+    public void onViewportTransformChanged(ViewportTransformChangedEvent event)
+    {
+        // insert code here...
+    }
+});
+```
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/event/ViewportTransformChangedHandler.html ViewportTransformChangedHandler Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/event/ViewportTransformChangedEvent.html ViewportTransformChangedEvent Javadoc]
+
+= Extending the Built-in Mediators =
+
+By default, the built-in zoom and pan mediators affect the [[Shape Transformations#|Viewport Transform]], which in turn changes how the "zoomable" [[Node#Layer|Layer]]s are drawn.
+
+It is possible, however, to zoom or pan in non-zoomable [[Node#Layer|Layer]]s by extending a mediator:
+```java
+final Layer layer = new Layer();
+layer.setZoomable(false);
+viewport.getScene().add(layer);
+viewport.pushMediator(new MouseWheelZoomMediator() 
+{
+  @Override
+  protected void redraw()
+  {
+     layer.draw();
+  }
+
+  @Override
+  protected Transform getTransform()
+  {
+     return layer.getTransform();
+  }
+
+  @Override
+  protected void setTransform(Transform transform)
+  {
+    layer.setTransform(transform);
+  }
+});
+```

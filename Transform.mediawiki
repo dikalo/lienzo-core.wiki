@@ -1,0 +1,52 @@
+----
+The Transform class represents an Affine Transformation (see 
+[http://en.wikipedia.org/wiki/Affine_transformation Wikipedia], 
+[http://mathworld.wolfram.com/AffineTransformation.html Wolfram MathWorld] or 
+[http://docs.oracle.com/javase/6/docs/api/java/awt/geom/AffineTransform.html Java 2D API].)
+In general, an affine transformation is a composition of rotations, translations (i.e. offsets), dilations (i.e. scaling), and shears.
+The underlying matrix is a 3x3 matrix of which the last 3 coordinates are hardcoded, so internally we only store 6 coordinates.
+
+[[images/hand-point.png]] See also [[Shape Transformations]], which describes the transform-related attributes of [[Shape]]s.
+
+The following methods modify the underlying Javascript object.
+
+{| class="wikitable"
+! Method || Meaning
+|-
+| multiply<br>a.k.a. concatenate || T = T * A<br>concatenate Transform A
+|-
+| rotate || T = T * A<br>concatenate rotation matrix A
+|-
+| scale || T = T * A<br>concatenate scale matrix A
+|-
+| shear || T = T * A<br>concatenate shear matrix A
+|-
+| translate || T = T * A<br>concatenate translation matrix A
+|}
+
+The following methods do not modify the underlying Javascript object:
+
+{| class="wikitable"
+! Method || Meaning
+|-
+| copy || returns copy of the Transform (with its own underlying Javascript object)
+|-
+| getInverse || returns T<sup>-1</sup>
+|-
+| transform(P, P') || P' = T * P<br>transforms point P into P'
+|-
+| get || returns one of the 6 values of the underlying matrix
+|-
+| toString || returns String representation for debugging purposes
+|}
+
+== 3 Point Transform ==
+
+The static method <code>Transform.create3PointTransform</code> takes 3 source points (of type [[Point2D]]) and 3 target points and returns the Transform that will transform the source points into their respective target points. 
+
+This is very useful e.g. when you want to animate the transformation of a shape from a source location to a target location. 
+You simply pick 3 points of the shape (either on the outline or not) at their current location and define where you want to points to be moved to.
+With the calculated transform it's relatively easy to animate a smooth transition.
+
+[[images/hand-point.png]]  [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:transform_3_points Transform 3 Points demo]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/Transform.html Transform Javadoc]

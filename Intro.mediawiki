@@ -1,0 +1,52 @@
+= Welcome to Lienzo! =
+
+Lienzo (which means "Canvas" in Spanish) is an open source structured graphics toolkit developed and maintained mainly by Dean Jones and Enno Derksen with small contributions from David La Motta, Alian Ekambi and Alfredo Quiroga-Villamil.
+
+Lienzo is a toolkit that supports the development of 2D structured graphics programs built with [http://developers.google.com/web-toolkit Google Web Toolkit].
+This allows you to build scalable vector graphics applications (in Java) that will run in any browser or device that supports the 
+[http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html HTML5 Canvas API],
+including smart phones and tablets.
+
+= Features =
+
+* Lots of [[Shape]] primitives that can be [[Node#Group|grouped]] into multi-level node trees.
+* Incredibly fast selection of nodes in large node structures (see [[Picking]]).
+* [[Dragging]] of nodes with support for custom drag constraints.
+* Embedding [[Picture]]s and [[Movie]]s.
+* [[Animation]].
+* [[Image Filter]]s.
+* [[Serialization]] of node structures into JSON (and back from JSON into node structures).
+* Support for complex [[Transform|transformations]] of node structures.
+* Support for [[Web Fonts]] in [[Shape#Text|Text]] nodes.
+* Support for Mobile and Web Events.
+
+= Next Steps =
+
+Go ahead, [[Installation|install Lienzo]] and start building your app!
+Look at [[Hello World]] for an example.
+
+= Visions for the Future =
+
+Lienzo has been built as a core package and a foundation library to power the next generation of:
+
+* Cross-platform user interfaces.
+* Cross-platform charts.
+* Games.
+* Media And Entertainment industry.
+* Advanced image and video editing-processing.
+
+...just to name a few.
+
+Likely future features and functionality for the toolkit will revolve around the areas of:
+
+* Advanced animation.
+* Physics Engine.
+* Collision Detection algorithms.
+* Support for XML Serialization.
+* SVG To Lienzo conversion.
+
+But all of those are merely a handful of the many different areas of interest and the direction this amazingly innovative toolkit will likely take.
+
+Stay tuned and make sure you follow us on Twitter [https://twitter.com/emitromtweets @emitromtweets] to get the latest announcements as they take place.  You may also want to stop by the [https://plus.google.com/communities/111441257302891144143 Emitrom Google+ Community].
+
+You are guaranteed to be blown away by some of the future enhancements and functionality provided by the framework.

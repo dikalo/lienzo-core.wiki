@@ -1,0 +1,109 @@
+[[Lienzo User Manual|Back to Index]]
+----
+
+[[images/Picking.jpg|frame|right|No, no that kind of picking!]]
+
+''Picking'' is the task of determining which screen-rendered object a user has clicked, typically to select or activate a node (or widget) in a user interface.
+
+Lienzo supports picking based on mouse events and touch events. 
+[[images/hand-point.png]]  See [[Events]]
+
+= High Level View =
+
+At a high level, Lienzo has three [[Node#Scene|Scene]]s, each with one or more [[Node#Layer|Layer]]s that may contain [[Node#IPrimitive|primitive]] nodes (such as [[Shape]]s and [[Node#Group|Group]]s.) Nodes that can be picked should be added to a [[Node#Regular Layer|Regular Layer]]. 
+
+To create a [[Node#Regular Layer|Regular Layer]], simply add a new [[Node#Layer|Layer]] to the [[Node#Main Scene|Main Scene]],
+which is accessible via <code>Viewport.getScene()</code> or  <code>LienzoPanel.getScene()</code>, or add the Layer with <code>LienzoPanel.add(Layer)</code>.
+
+<br><br>
+
+```java
+LienzoPanel panel = new LienzoPanel();
+Layer layer = new Layer();
+Rectangle rect = new Rectangle(30, 40);
+layer.add(rect);
+
+panel.add(layer);
+// same as: panel.getScene().add(layer);
+// same as: panel.getViewport().getScene().add(layer);
+```
+
+As you can see below, each [[Node#Regular Layer|Regular Layer]] has a corresponding [[Node#Selection Layer|Selection Layer]]. The [[Node#Selection Layer|Selection Layer]] is where we draw the nodes with a generated, unique color and where we
+detect which node was picked.
+
+[[images/hand-point.png]] See also [[Basic Node Structure]]
+
+```xml
+    Focus Panel
+		Flow Panel
+			Lienzo Panel => Handler Manager
+				ViewPort
+					Drag Scene
+						Drag Layer
+					Main Scene
+						Regular Layer 1
+							Primitive 1
+							Primitive 2
+							Primitive n
+						Selection Layer 1
+							Primitive 1 Painted by color key
+							Primitive 2 Painted by color key
+							Primitive n Painted by color key
+						Regular Layer 2
+							Primitive 1
+							Primitive 2
+							Primitive n
+						Selection Layer 2
+							Primitive 1 Painted by color key
+							Primitive 2 Painted by color key
+							Primitive n Painted by color key
+						Regular Layer n
+							Primitive 1
+							Primitive 2
+							Primitive n
+						Selection Layer n
+							Primitive 1 Painted by color key
+							Primitive 2 Painted by color key
+							Primitive n Painted by color key
+					Background Scene
+						Background Layer
+							Primitive 1
+							Primitive 2
+							Primitive n
+```
+
+= How picking works =
+
+The picking or detection process is easy to understand:
+
+* When a primitive is created, e.g. a [[Shape#Rectangle|Rectangle]], the primitive is assigned a unique (generated) color key in its constructor of the form "rgb(n,n,n)".
+
+* A (Main) [[Node#Layer|Layer]] is created and added to the [[Node#Main Scene|Main Scene]] of the [[Node#Viewport|Viewport]].
+
+* When a primitive is added to that Layer, it is registered in a hash map by its color key.
+
+* When a Main Layer is drawn, each primitive is drawn on the viewable layer, and also drawn on an invisible [[Node#Selection Layer|Selection Layer]], substituting its fill and stroke colors with the color key.
+
+* When a user interacts with the display, via a click event for example, the coordinates of the event are used to inspect the corresponding pixel in the [[Node#Selection Layer|Selection Layer]].
+
+* The sampled color is then used to do a lookup to see if there is a primitive with that color key in the layer's hash map. If there is a match for the sampled color, then a hit is detected and the event is appropriately routed to the picked primitive.
+
+* Note that we don't draw any shadows in the [[Node#Selection Layer|Selection Layer]], so we will not detect a node when its shadow is clicked.
+
+= Picking Best Practices =
+
+* The main advantage of this approach is that picking is very fast, even for a large number of primitives. The only limiting factor is the hash map lookup.
+
+* Another advantage is that we didn't need to write complex (and slow) code to determine the exact outline of certain shapes like [[Shape#PolyLine|PolyLine]]s and [[Shape#Polygon|Polygon]]s, which could be influenced by attributes like [[Node Attributes#strokeWidth|strokeWidth]], [[Node Attributes#lineCap|lineCap]], [[Node Attributes#lineJoin|lineJoin]], [[Node Attributes#miterLimit|miterLimit]] and [[Node Attributes#dashArray|dashArray]] (for dashed lines.)
+
+* The main disadvantage is that we can only detect the primitive that is on top and is drawn last, in case multiple nodes overlap. If this is an issue, consider using multiple (main) layers.
+
+'''''TODO: (how) do we support picking in multiple layers?'''''
+
+* Primitives can be categorized as "interactable" and "non-interactable" objects. If you know that you have a certain number of primitives that you will not need to interact with, you can set the primitive's [[Node Attributes#listening|listening]] attribute to false. These will not be drawn in the [[Node#Selection Layer|Selection Layer]].
+
+* If you know that no primitive in a layer will ever be interactable, set the [[Node Attributes#listening|listening]] attribute of the layer to false, and nothing will be drawn in the [[Node#Selection Layer|Selection Layer]]. This will greatly increase drawing speed with a large number of primitives.
+
+* If you know that the primitives will always be non-interactable as well as always be placed in the background, you can simply create a new layer, add as many primitives as you like and pass it to the [[Node#Viewport|Viewport]] via the "setBackgroundLayer" method. No events are ever dispatched to primitives in the background layer.
+ 
+See also [[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:draggable_shapes Draggable Shapes demo]

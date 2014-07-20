@@ -1,0 +1,102 @@
+[[images/drag-u.png|right|frame|These ladies know all about dragging. Work it, girl!]]
+
+== Drag related attributes ==
+
+[[Shape]]s and [[Node#Group|Group]]s have the following attributes that allow them to be dragged and that control ''how'' they can be dragged.
+
+=== draggable ===
+
+Whether the node can be dragged. Default: false.
+
+=== dragConstraint ===
+
+Whether the node can only be dragged horizontally (HORIZONTAL), vertically (VERTICAL) or in both directions (NONE). Default: NONE.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/DragConstraint.html DragConstraint Javadoc]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:drag_constraints Drag Constraints demo]
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:slider Slider demo]
+
+=== dragBounds ===
+
+Restricts the node's location to a rectangular region. Default: null (no restrictions.)
+
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:slider Slider demo]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/DragBounds.html DragBounds Javadoc]
+
+Example:
+```java
+Circle c = new Circle(20);
+c.setDraggable(true);
+c.setDragConstraint(DragContraint.HORIZONTAL);
+c.setDragBounds(new DragBounds(x1, y1, x2, y2));
+```
+
+== DragConstraintEnforcer ==
+
+If you need more exotic drag behavior, you can override the <code>getDragContraints</code> method (in [[Shape]] or [[Node#Group|Group]]) and return your own <code>DragConstraintEnforcer</code>. The default <code>DragConstraintEnforcer</code> enforces the rules defined by the <code>dragBounds</code> and <code>dragConstraint</code> attributes.
+
+DragConstraintEnforcer must implement two methods:
+* void startDrag([[#DragContext|DragContext]] dragContext)
+* void adjust([[Point2D]] dxy)
+
+<code>startDrag</code> is called when the drag operation starts. It receives the [[#DragContext|DragContext]] which contains all the info you may need.
+<code>adjust</code> is called after every drag move event. It receives the difference between the location where the drag started (i.e. initial mouse click or touch event) and the current location as a [[Point2D]] with (dx,dy) in "local coordinates". To restrict the node's movement, simply adjust (dx,dy) of the specified [[Point2D]].
+(See [[#DragContext|DragContext]] below for details.)
+
+See [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:custom_drag_constraints Custom Drag Constraints demo] for some examples, e.g. snapping to a grid, restricting  the location to a set of fixed points and restricting the location to a circular region.
+
+Note that the API related to dragging is still in flux. We intend to add <code>setDragConstraints</code> 
+(so that you don't have to override <code>getDragConstraints</code>), add more drag constraint primitives and make them [[Serialization|serializable]]. 
+We may also refactor the dragBounds and dragConstraint properties and integrate them with this mechanism.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/widget/DragConstraintEnforcer.html DragConstraintEnforcer Javadoc]
+[[images/hand-point.png]] [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:custom_drag_constraints Custom Drag Constraints demo]
+
+== Drag Events ==
+
+To listen for drag events, register one or more drag event handlers on a [[Node]]:
+* addNodeDragStartHandler - receives NodeDragStartEvent
+* addNodeDragMoveHandler - receives NodeDragMoveEvent
+* addNodeDragEndHandler - receives NodeDragEndEvent
+
+The drag events contain drag related information via the DragContext.
+
+[[images/hand-point.png]]  [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:draggable_shapes Draggable Shapes demo]
+[[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:mouse_event Mouse Event demo]
+
+== DragContext ==
+
+The DragContext maintains information during a Drag operation of a Node.
+
+Some values are defined in "global coordinates" (a.k.a. "canvas coordinates" or "viewport coordinates"), 
+e.g. the raw canvas event (x,y) values are defined in pixels relative to the top-left corner of the canvas.
+
+On the other hand, "local coordinates" are specific to a node's parent.
+E.g. the X,Y location of a node is defined relative to the top-left corner of the parent node.
+
+To convert between local and global coordinates, you'd need to concatenate the [[Transform]]
+of the nodes ancestors, all the way down to the parent node (see <code>DragContext.getLocalToGlobal</code>).
+Converting from global to local coordinates requires the inverse of that [[Transform ]]
+(see <code>DragContext.getGlobalToLocal</code>.)
+
+{| class="wikitable"
+! Function !! Meaning
+|-
+| getDragStartX<br>getDragStartY || Returns the (x,y) coordinates at the start of the drag operation (in global/canvas coordinates.)
+|-
+| getEventX<br>getEventY || Returns the (x,y) of the last drag move (in global/canvas coordinates.)
+|-
+| getDx<br>getDy || Returns (dx,dy) between dragStart coordinates and current event coordinates (i.e. (eventX - dragstartX, eventY - dragStartY) in global/canvas coordinates.)
+|-
+| getGlobalToLocal || Returns the [[Transform]] that can be used to convert global/canvas coordinates to local coordinates (i.e. within the context of the node's parent.) This is the inverse of the localToGlobal transform.
+|-
+| getLocalToGlobal || Returns the [[Transform]] that can be used to convert local coordinates (i.e. within the context of the node's parent) to global/canvas coordinates. This is the inverse of the globalToLocal transform.
+|-
+| getLocalAdjusted || Returns (dx,dy) in local coordinates, adjusted by the [[#DragConstraintEnforcer|DragConstraintEnforcer]].
+|-
+| getNode || Returns the node being dragged as an [[Node#IPrimitive|IPrimitive]].
+|-
+| getDragConstraints || Returns the [[#DragConstraintEnforcer|DragConstraintEnforcer]] that adjusts the node location during a drag operation.
+|}
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/widget/DragContext.html DragContext Javadoc]

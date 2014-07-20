@@ -1,0 +1,184 @@
+Picture is a [[Node#Shape|Shape]] that acts as a wrapper for an HTML image. Because it's a [[Node#Shape|Shape]], it can be used in a [[Node#LienzoPanel|LienzoPanel]] and supports the various Shape features, such as [[Shape Transformations]], [[Dragging]], [[Events]] etc.
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/Picture.html Picture Javadoc]
+<br>
+[[images/hand-point.png]] [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:draw_image Draw Image Demo]
+[[images/hand-point.png]] [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:scale_image Scale Image demo]
+[[images/hand-point.png]] [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:drag_image Drag Image demo]
+
+= Creating a Picture =
+
+Pictures can be created from an image URL or from an [http://google-web-toolkit.googlecode.com/svn/javadoc/2.0/index.html?com/google/gwt/resources/client/ImageResource.html ImageResource] (see [https://developers.google.com/web-toolkit/doc/latest/DevGuideUiImageBundles GWT Developer's Guide - Bundling Image Resources].)
+
+The Picture constructors come in various flavors:
+* some take a URL and some take an ImageResource
+* some copy a sub-region from the source image (i.e. [[Picture#Clipping|Clipping]])
+
+All the constructors require the following two parameters: <code>listening</code> and <code>pictureCategory</code>, because these parameters are used when the underlying image is loaded and prepared for use in the Lienzo framework.
+
+Note that the constructors that take an ImageResource simply set the URL attribute to <code>ImageResource.getSafeUri().asString()</code> 
+and then invoke a URL-based constructor.
+
+= Attributes =
+
+{| class="wikitable"
+! Attributes !! Description
+|-
+| url || Image URL or URL of an ImageResource.
+|-
+| listening|| If set to false, the Picture can't be [[Dragging|dragged]] and won't respond to [[Events]]. The upside is that it will not need to generate a separate Image for the [[Basic Node Structure#Selection Layer|Selection Layer]], which saves memory and time, both for generating the selection layer Image and when drawing the Picture.
+|-
+| pictureCategory || Used by [[Picture#PictureLoader|PictureLoader]] when (all the images of) all the Pictures in a category are loaded. 
+Null (which is the default value) means: use the default category. See [[Picture#PictureLoader|below]].
+|-
+| clippedImageStartX || X coordinate of the [[Picture#Clipping|clip region]]. Default: 0.
+|-
+| clippedImageStartY || Y coordinate of the [[Picture#Clipping|clip region]]. Default: 0.
+|-
+| clippedImageWidth || Width of the [[Picture#Clipping|clip region]]. Default: 0, which means use the width of the actual image.
+|-
+| clippedImageHeight || Height of the [[Picture#Clipping|clip region]]. Default: 0, which means use the width of the actual image.
+|-
+| clippedImageDestinationWidth || Width of the target image. Default: 0, which means use clippedImageWidth.
+|-
+| clippedImageDestinationHeight || Height of the target image. Default: 0, which means use clippedImageHeight.
+|-
+| serializationMode || Defines how the Picture is serialized. See [[Picture#Picture Serialization|Picture Serialization]] below.
+|-
+| resourceID || Used during serialization when serializationMode is <code>RESOURCE_ID</code>
+|}
+
+See [[Shape#Shape Attributes|Shape Attributes]] for additional attributes that are common to all [[Shape]]s.
+
+== Clipping ==
+
+When specified, the clip region (sx, sy, sw, sh) defines which part of the source image is used by the Picture instance. 
+Specifying a target region (dx, dy, dw, dh) allows for initial scaling.
+
+[[images/ImageCanvasClipDiagram.png|right|frame|Clip region and destination region]]
+
+{| class="wikitable" 
+! Diagram !! Picture Attribute
+|-
+| sx || clipImageStartX
+|-
+| sy || clipImageStartY
+|-
+| sw || clipImageWidth
+|-
+| sh || clipImageHeight
+|-
+| dx || Always 0. 
+|-
+| dy || Always 0. 
+|-
+| dw || clipImageDestinationWidth
+|-
+| dh || clipImageDestinationHeight
+|}
+
+Note that the top-left corner of the resulting (clipped) image is always at (0,0) unless the X, Y or Transform related attributes are set (see [[Shape Transformations]].)
+
+Note also that initial scaling is possible via the 
+<code>clipImageDestinationWidth</code> and <code>clipImageDestinationHeight</code> attributes, but that additional scaling is possible via the scale and Transform attributes (see [[Shape Transformations]].)
+
+= PictureLoader =
+
+Because images are loaded asynchronously, it is likely that the image is not yet loaded when a Picture constructor completes execution. In this case, you may want to wait until the image has loaded, e.g. before you draw the [[Node#Scene|Scene]] or [[Node#Layer|Layer]] that the Picture is part of.
+
+To wait for a single Picture to load:
+```java
+Picture pic = new Picture("foo.png", false, null);
+pic.onLoad(new PictureLoadedHandler() {
+    public void pictureLoaded(Picture p)
+    {
+        // continue ...
+    }
+});
+```
+
+To wait for several pictures to load, use one or more picture categories:
+```java
+String pictureCategory = "category1";
+
+Picture pic1 = new Picture("foo.png", false, pictureCategory);
+Picture pic2 = new Picture("bar.png", false, pictureCategory);
+
+Picture.onCategoryLoaded(pictureCategory, new Runnable() {
+    public void run()
+    {
+        // continue ...
+    }
+});
+```
+
+Note that the <code>onLoad</code> and <code>onCategoryLoaded</code> methods may be triggered immediately in case the images were already loaded.
+
+If you only need one category, i.e. you just want to wait until all images are loaded, you can use a pictureCategory value of <code>null</code>:
+```java
+Picture pic1 = new Picture("foo.png", false, null);
+Picture pic2 = new Picture("bar.png", false, null);
+
+Picture.onCategoryLoaded(null, new Runnable() {
+    public void run()
+    {
+        // continue ...
+    }
+});
+```
+
+
+[[images/hand-point.png]] [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:draw_image Draw Image Demo]
+
+= Picture Serialization =
+
+Just like all [[Shape]]s, Pictures can be [[Serialization|serialized]] to JSON and the JSON string can be deserialized back into a Picture.
+
+Lienzo supports three Serialization Modes:
+* URL - This is the default mode. When the Picture is deserialized, it simply tries to load the image with the originally specified URL (this includes URLs for ImageResources.)
+* DATA_URL - When serializing, it generates a ''data: URL'' which includes a Base64 encoded string of all the pixel information. This may be inefficient for larger images. See [http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html toDataURL() in the HTML5 Canvas spec]. <br>NOTE: make sure the picture has loaded before serializing with this SerializationMode!
+* RESOURCE_ID - This assumes the Picture was assigned a <code>resourceID</code>. When the Picture is deserialized, it invokes the ResourceResolver to fetch the image URL.
+
+[[images/hand-point.png]] See also [[Serialization]]
+
+== ResourceResolver ==
+
+The ResourceResolver should be used when the image URLs may differ between the application that serializes a Picture and the application that deserializes it.
+
+When serializing, specify a SerializationMode of <code>RESOURCE_ID</code> and give the Picture a <code>resourceID</code>:
+```java
+Picture pic1 = new Picture("foo.png", false, null);
+pic1.setSerializationMode(SerializationMode.RESOURCE_ID);
+pic1.setResourceID("pic1_id");
+```
+
+When deserializing, install a custom ResourceResolver first:
+```java
+ResourceResolver myResolver = new ResourceResolver()
+{
+    protected String resolvePictureResourceID(Picture p, String resourceID)
+    {
+        if ("pic1_id".equals(resourceID))
+        {
+            return "bar.png";
+
+            // or, for an ImageResource:
+            // ImageResource resource = Resources.IMAGES.myImage();
+            // return resource.getSafeUri().asString();
+        }
+        return null;
+    }
+};
+ResourceResolver.setInstance(myResolver); // install the ResourceResolver
+
+// and continue with the deserialization ...
+```
+
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/shared/core/types/SerializationMode.html SerializationMode Javadoc]
+[[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/shape/json/ResourceResolver.html ResourceResolver Javadoc]
+
+= ImageData =
+
+Picture has a <code>getImageData()</code> method that produces an ImageData object that can be further processed by [[Image Filter]]s.
+
+[[images/hand-point.png]] See [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:image_filter Image Filter demo].
