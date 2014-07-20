@@ -8,25 +8,37 @@ It can be added to [[Node#Group|Group]]s.
 |-
 | [[Node Attributes#visible|visible]] || Whether the node is visible (default: true)
 |-
-| [[Node Attributes#listening|listening]] || Whether the node is listening for events (default: false)
+| [[Node Attributes#listening|listening]] || Whether the node is listening for events (default: true)
 |-
 | [[Node Attributes#fillColor|fillColor]] || Fill color
 |-
 | [[Node Attributes#fillGradient|fillGradient]] || Gradient used to fill the shape (or lines), i.e. RadialGradient, LinearGradient or PatternGradient
 |-
-| [[Node Attributes#alpha|alpha]] || Opacity
+| [[Node Attributes#alpha|alpha]] || Opacity (default: 1.0)
 |-
-| [[Node Attributes#strokeColor|strokeColor]] || Stroke color
+| [[Node Attributes#strokeColor|strokeColor]] || Stroke color (default: "black")
 |-
 | [[Node Attributes#strokeWidth|strokeWidth]] || Stroke width (default: 1)
 |-
+| [[Node Attributes#dashArray|dashArray]] || (optional) For dashed lines
+|-
+| [[Node Attributes#dashArray|dashOffset]] || (optional) For dashed lines
+|-
+| [[Node Attributes#lineJoin|lineJoin]] || (optional) Defines how the connections of the stroke segments will be drawn
+|-
+| [[Node Attributes#miterLimit|miterLimit]] || (optional) Maximum length of mitered corners
+|-
+| [[Node Attributes#lineCap|lineCap]] || (optional) Defines how the ends of the stroke will be drawn
+|-
 | [[Node Attributes#shadow|shadow]] || Draws a shadow under the shape
 |-
-| [[Node Attributes#draggable|draggable]] || Whether the node can be dragged
+| [[Node Attributes#draggable|draggable]] || Whether the node can be dragged (default: false)
 |-
 | [[Node Attributes#dragConstraint|dragConstraint]] || Whether the node can be dragged HORIZONTAL, VERTICAL or in BOTH directions
 |-
 | [[Node Attributes#dragBounds|dragBounds]] || Restricts the (rectangular) region that a node can be dragged inside of
+|-
+| [[Node Attributes#dragMode|dragMode]] || If the dragging happens in the Shapes Layer or the Drag Layer (SAME_LAYER or DRAG_LAYER)
 |}
 
 And these attributes define the location and geometry of the Shape:
@@ -44,9 +56,7 @@ And these attributes define the location and geometry of the Shape:
 |-
 | [[Node Attributes#shear|shear]] || Shear factors (shx, shy)
 |-
-| [[Node Attributes#offset|offset]] || Translation offset (dx,dy)
-|-
-| [[Node Attributes#transform|transform]] || Affine transformation
+| [[Node Attributes#offset|offset]] || Rotation offset (dx,dy) from shape origin
 |}
 
 [[images/hand-point.png]] See [[Node Attributes]] and [[Shape Transformations]] for details.
