@@ -2,7 +2,7 @@ Here is our first example that shows how to use Lienzo in your GWT application.
 
 == In Eclipse ==
 
-This assumes you have installed both the [https://developers.google.com/eclipse/ Google Plugin for Eclipse] and [http://wiki.emitrom.com/wiki/index.php/Installation Lienzo].
+This assumes you have installed the [https://developers.google.com/eclipse/ Google Plugin for Eclipse]
 
 1. Create New > Project > Google > Web Application Project
 * Name: lienzo-hello-world
@@ -13,7 +13,7 @@ This assumes you have installed both the [https://developers.google.com/eclipse/
 
 2. Add this to Lienzo_hello_world.gwt.xml
 ```xml
-  <inherits name='com.emitrom.lienzo.Lienzo' />
+  <inherits name='com.ait.lienzo.Lienzo' />
 ```
 * Add Lienzo JAR file to the project's classpath
 
@@ -35,11 +35,11 @@ This assumes you have installed both the [https://developers.google.com/eclipse/
 ```java
 package my.lienzo.hello.world.client;
 
-import com.emitrom.lienzo.client.core.shape.Layer;
-import com.emitrom.lienzo.client.core.shape.Text;
-import com.emitrom.lienzo.client.core.types.ColorName;
-import com.emitrom.lienzo.client.widget.LienzoPanel;
-import com.emitrom.lienzo.client.core.types.Shadow;
+import com.ait.lienzo.client.core.shape.Layer;
+import com.ait.lienzo.client.core.shape.Text;
+import com.ait.lienzo.client.core.types.ColorName;
+import com.ait.lienzo.client.widget.LienzoPanel;
+import com.ait.lienzo.client.core.types.Shadow;
 import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.user.client.ui.RootPanel;
 
