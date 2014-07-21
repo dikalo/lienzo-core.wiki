@@ -40,13 +40,4 @@ The following methods do not modify the underlying Javascript object:
 | toString || returns String representation for debugging purposes
 |}
 
-== 3 Point Transform ==
-
-The static method <code>Transform.create3PointTransform</code> takes 3 source points (of type [[Point2D]]) and 3 target points and returns the Transform that will transform the source points into their respective target points. 
-
-This is very useful e.g. when you want to animate the transformation of a shape from a source location to a target location. 
-You simply pick 3 points of the shape (either on the outline or not) at their current location and define where you want to points to be moved to.
-With the calculated transform it's relatively easy to animate a smooth transition.
-
-[[images/hand-point.png]]  [http://www.emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:transform_3_points Transform 3 Points demo]
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/Transform.html Transform Javadoc]
