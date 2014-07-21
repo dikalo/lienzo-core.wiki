@@ -20,7 +20,7 @@ In the simple model, we apply the attributes in the following order:
 # rotation - rotates the node around its (x,y) position
 # scale - scales the node about the (x,y) position. Different scale factors can be provided for the X and Y directions. Negative scale factors can be used to mirror (a.k.a reflect) a node.
 # shear - shears the node about the (x,y) position. Different shear factors can be provided for the X and Y directions.
-# offset - moves the node by a second offset (dx,dy)
+# offset - (dx, dy) if the shape has a rotation, rotate about this distance from the shape origin.
 
 In the advanced mode, we first apply the (x,y) offset, followed by the transform.
 
