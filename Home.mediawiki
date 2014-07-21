@@ -50,7 +50,6 @@ Work in progress. We are still fixing some links since the wiki was migrated!
 ** [[Point2D]] (1.0)
 ** Transformations:
 *** [[Transform]] (1.0)
-*** [[Transform#3 Point Transform|3 Point Transform]] (1.0)
 ** Matrix
 * Images and Movies
 ** [[Picture]] (1.0)
