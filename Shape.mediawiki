@@ -132,8 +132,6 @@ Default: "normal"
 |-
 | fontFamily || One or more font families can be defined, separated by commas, e.g. "Verdana, serif".
 
-Web Fonts are supported and can be loaded with the [[Web Fonts|WebFontsLoader]].
-
 Default: "Helvetica"
 |-
 | textAlign || Defines the horizontal alignment of the Text node relative to its (x,y) location.
@@ -163,7 +161,7 @@ The <code>Text.measure(String)</code> method returns the width and height of the
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/TextMetrics.html TextMetrics Javadoc]
 
 == Arc ==
-[[images/positive_angle.jpg|right|frame|caption|Start and end angles are measured clockwise from the positive X-axis]]
+[[images/Positive_angle.jpg|right|frame|caption|Start and end angles are measured clockwise from the positive X-axis]]
 
 Arcs are defined by a radius, a start angle, an end angle and a drawing direction (either clockwise or counterclockwise). The center of the circle is initially at (0,0). The angles are specified in radians. 
 In the example below, the drawing direction is clockwise from the start angle &alpha; to the end angle &beta;.
@@ -190,7 +188,7 @@ In the example below, the drawing direction is clockwise from the start angle &a
 Slices are defined similar to Arcs, but they are partially filled. Great for making pie charts or pacman.
 
 [[images/Pizza.jpg]]
-[[images/pacman.jpg]]
+[[images/Pacman.jpg]]
 
 {| class="wikitable"
 ! Attributes !! Description
@@ -338,7 +336,7 @@ A BezierCurve is a cubic Bézier curve defined by two anchor points (or end poin
 
 A Spline is a Cubic Hermite spline defined by three or more points. This implementation is a [http://en.wikipedia.org/wiki/Cubic_Hermite_spline| Catmull-rom spline]
 
-[[images/BezierCurve.jpg]]
+[[images/Spline.jpg]]
 
 {| class="wikitable"
 ! Attributes !! Description
