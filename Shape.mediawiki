@@ -99,7 +99,7 @@ Rectangle can have rounded corners by specifying a <code>cornerRadius</code>.
 
 == Line ==
 
-Line is a (single) straight line segment between two points. See also [[#PolyLine|PolyLine]].
+Line is a (single) straight line segment between two points.
 
 {| class="wikitable"
 ! Attributes !! Description
