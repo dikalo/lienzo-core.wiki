@@ -44,7 +44,6 @@ Work in progress. We are still fixing some links since the wiki was migrated!
 ** [[Node Attributes]] (1.0)
 ** [[Color]] (1.0)
 ** [[Shape Transformations]]  - rotation, scaling, translation, shearing (1.0)
-** [[Web Fonts]]  in [[Node#Text|Text]] nodes (1.0)
 ** Dashed PolyLines  (see [[Node-attributes#wiki-dashArray|dashArray attribute]]) (1.0)
 * Math
 ** [[Point2D]] (1.0)
