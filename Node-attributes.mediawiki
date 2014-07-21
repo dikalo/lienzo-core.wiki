@@ -22,19 +22,19 @@ These are the basic attributes that are shared between various [[Node]] classes.
 |-
 | strokeColor, strokeWidth || X || - || - || -
 |-
-| dashArray || X || - || - || -
+| dashArray, dashOffset || X || - || - || -
 |-
 | lineJoin, miterLimit, lineCap || X || - || - || -
 |-
 | shadow || X || - || - || -
 |-
-| draggable, dragConstraint, dragBounds || X || X || - || -
+| draggable, dragConstraint, dragBounds, dragMode || X || X || - || -
 |-
 | x, y (location) || X || X || - || -
 |-
 | rotation, scale, shear, offset || X || X || - || -
 |-
-| transform || X || X || X || X
+| transform || - || - || - || X
 |}
 
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/Attribute.html Attribute Javadoc]
@@ -110,15 +110,19 @@ The line width of a Shape's outline. Default: 1 (pixel.)
 
 == dashArray ==
 
-If specified, the [[Shape#PolyLine|PolyLine]]  or [[Shape#Line|Line]] will be drawn as a dashed line.
+If specified, the [[Shape]] will be drawn as a dashed line.
 The dash array is an array of double values and specifies how the dashes are drawn.
 Values with an even index are drawn and values with an odd index are not.
+
+== dashOffset ==
+
+If dashArray is specified, the [[Shape]] will be drawn as a dashed line with the dashed offset by this number of pixels.
 
 [[images/hand-point.png]] [http://emitrom-lienzo.appspot.com/#ExplorerPlaceImpl:dashed_lines Dashed Lines demo].
 
 == lineJoin ==
 
-Specifies how the connection of individual line segments of a [[Shape#PolyLine|PolyLine]]will be drawn.
+Specifies how the connection of individual line segments of a [[Shape]] will be drawn.
 Values are specified with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/types/LineJoin.html enum LineJoin]: ROUND, BEVEL, MITER (default).
 
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/LineJoin.html LineJoin Javadoc]
@@ -136,7 +140,7 @@ If the miter length exceeds the miterLimit value, the corner will be displayed a
 
 == lineCap ==
 
-Specifies how the ends of a [[Shape#PolyLine|PolyLine]] will be drawn.
+Specifies how the ends of a [[Shape]] will be drawn.
 Values are specified with [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/client/core/type/LineCap.html enum LineCap]: BUTT (default), ROUND, SQUARE.
 
 [[images/hand-point.png]] [http://docs.emitrom.com/javadoc/lienzo/latest/index.html?com/emitrom/lienzo/shared/core/types/LineCap.html LineCap Javadoc]
