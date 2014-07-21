@@ -209,7 +209,7 @@ Slices are defined similar to Arcs, but they are partially filled. Great for mak
 
 Bows are defined by an inner radius, outer radius, a start angle, an end angle and a drawing direction (either clockwise or counterclockwise). The center of the bow is initially at (0,0). The angles are specified in radians. 
 
-[[images/Arc.jpg]]
+[[images/Bow.jpg]]
 
 {| class="wikitable"
 ! Attributes !! Description
@@ -232,7 +232,7 @@ Bows are defined by an inner radius, outer radius, a start angle, an end angle a
 
 Rings are defined by an inner radius and outer radius. The center of the Ring is initially at (0,0).
 
-[[images/Arc.jpg]]
+[[images/Ring.jpg]]
 
 {| class="wikitable"
 ! Attributes !! Description
