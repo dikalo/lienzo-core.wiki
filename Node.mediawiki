@@ -230,7 +230,7 @@ line2.setDashArray(2, 2); // the secondary lines are dashed lines
 // Primary lines every 200 pixels, secondary lines every 50 pixels
 GridLayer gridLayer = new GridLayer(200, line1, 50, line2);
 panel.add(gridLayer);
-```
+```java
 
 === GridLayer Attributes ===
 
