@@ -14,6 +14,14 @@ This assumes you have installed the [https://developers.google.com/eclipse/ Goog
   <inherits name='com.ait.lienzo.Lienzo' />
 ```
 * Add Lienzo JAR file to the project's classpath
+* If it is a maven project add the following dependency:
+```
+<dependency>
+    <groupId>com.ahome-it</groupId>
+    <artifactId>lienzo-core</artifactId>
+    <version>2.0.279-RELEASE</version>
+</dependency>
+```
 
 3. Set the contents of war/Lienzo_hello_world.html to:
 ```xml
