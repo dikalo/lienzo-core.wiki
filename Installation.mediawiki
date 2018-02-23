@@ -4,9 +4,9 @@ Stable:
 
 ```xml
 <dependency>
-    <groupId>com.emitrom</groupId>
-    <artifactId>lienzo-core</artifactId>
-    <version>1.2-RELEASE</version>
+    <groupId>com.ahome-it</groupId>
+    <artifactId>lienzo-core</artifactId>
+    <version>2.0.279-RELEASE</version>
 </dependency>
 ```
 
